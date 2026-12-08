@@ -3,6 +3,7 @@ name = "gta-companion-ai-lab"
 version = "0.0.0"
 description = "Laboratório de aprendizado em AI Engineering com problemas de videogame."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12,<3.13"
 # Dependências de runtime entram uma a uma, com justificativa (ver CLAUDE.md).
 dependencies = []

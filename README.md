@@ -63,4 +63,4 @@ Os dados de gameplay (screenshots e observações) **não ficam neste repositór
 
 ## Licença
 
-A definir antes da primeira publicação no GitHub.
+[MIT](LICENSE) para o código e a documentação deste repositório. A licença não cobre nenhum material da Rockstar Games, e nenhum está incluído aqui.
