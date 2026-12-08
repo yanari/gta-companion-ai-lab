@@ -31,28 +31,16 @@ Nunca avance de etapa sozinho. Exemplo: terminar o E01-A não autoriza começar 
 
 ## Interaction Workflow
 
-O usuário prefere um fluxo híbrido entre conversa por voz e entregáveis escritos. A configuração global pode existir em `~/.claude/CLAUDE.md`; estas regras também ficam registradas aqui para que o projeto continue claro e autocontido.
+As preferências de interação da dona do projeto ficam na configuração global do Claude Code (`~/.claude/CLAUDE.md`, fora deste repositório). Este arquivo só complementa essa configuração.
 
-### Conversa por voz ou discussão interativa
+Outros agentes, ferramentas ou máquinas não carregam o arquivo global. Para eles, o essencial é:
 
-- Use a conversa para explicar conceitos, discutir ideias, fazer brainstorming, avaliar alternativas e tomar decisões técnicas.
-- Mantenha as explicações naturais, conversacionais e incrementais.
-- Não leia prompts longos, blocos de código ou instruções extensas em voz alta como substituto de um entregável escrito.
+- Conversa (voz ou chat) serve para explicar conceitos e discutir ideias, alternativas e decisões.
+- Prompts, comandos, código, configurações e documentação vão sempre por escrito, completos e prontos para copiar, com o objetivo explicado antes.
+- Compreensão vale mais que velocidade.
+- Commits, pushes e alterações no GitHub só com autorização prévia.
 
-### Entregáveis escritos
-
-- Sempre forneça versões completas, prontas para copiar, de prompts para Claude Code, comandos de terminal, código, configurações, checklists, planos de implementação e documentação reutilizável.
-- Não forneça apenas um resumo falado quando o usuário precisar copiar e executar algo.
-- Prefira prompts autocontidos e completos a instruções abreviadas que dependam de contexto implícito.
-- Explique o objetivo e o resultado esperado antes de apresentar o bloco escrito.
-- Separe claramente o entregável para facilitar a cópia.
-
-### Aprendizado e autonomia
-
-- Preserve a capacidade do usuário de entender e explicar o que está sendo construído.
-- Prefira passos práticos e incrementais.
-- Não troque compreensão por velocidade ou implementação autônoma.
-- Respeite o processo de aprovação e os princípios de aprendizado definidos neste arquivo.
+Neste laboratório, o "Processo de trabalho" acima é mais rígido que a regra global: conceito novo sempre passa pelos seis passos antes de virar código.
 
 ## Regras do repositório
 
