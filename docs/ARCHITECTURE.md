@@ -14,7 +14,8 @@ gta-companion-ai-lab/
 ├── docs/
 │   ├── VISION.md · ROADMAP.md · ARCHITECTURE.md · GLOSSARY.md
 │   ├── decisions/          ADRs numerados
-│   └── experiments/        um documento por experimento + TEMPLATE.md
+│   ├── experiments/        um documento por experimento + TEMPLATE.md
+│   └── units/              unidades de aprendizado, um documento por lição
 ├── datasets/               rótulos e manifestos em texto; nunca imagens
 ├── experiments/            uma pasta por experimento, independente
 └── tests/                  testes do ambiente e, no futuro, de código compartilhado

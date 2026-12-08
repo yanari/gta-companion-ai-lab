@@ -10,6 +10,7 @@ Regras:
 | # | Decisão | Status |
 |---|---|---|
 | [0001](0001-tecnologia-e-organizacao.md) | Tecnologia e organização inicial | aceito |
+| [0002](0002-unidades-de-aprendizado.md) | Unidades de aprendizado (`docs/units/`) e U01 no roadmap | aceito |
 
 ## Modelo
 

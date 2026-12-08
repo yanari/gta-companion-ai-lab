@@ -57,6 +57,7 @@ Neste laboratório, o "Processo de trabalho" acima é mais rígido que a regra g
 
 - Em português brasileiro. Termos técnicos ficam em inglês, com explicação em português.
 - Cada experimento tem um documento em `docs/experiments/` seguindo `TEMPLATE.md`.
+- Unidades de aprendizado ficam em `docs/units/`, um documento por lição (`UXX-LY-<tema>.md`): parte conceitual (explicações, exemplos e exercícios, sem código) antes dos experimentos. Experimentos de unidade usam IDs como `U01-C3` e seguem as regras de qualquer experimento. Ver ADR 0002.
 - Decisões técnicas relevantes viram ADR em `docs/decisions/` (próximo número livre).
 - Conceito novo aprendido entra em `docs/GLOSSARY.md`.
 - Vocabulário de status: **ideia** · **planejado** · **em andamento** · **concluído** · **abandonado** (com motivo).

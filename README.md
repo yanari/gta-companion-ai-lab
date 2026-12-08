@@ -29,6 +29,16 @@ Cada experimento compara as duas abordagens com números: taxa de acerto, latên
 
 Os detalhes ficam em [docs/ROADMAP.md](docs/ROADMAP.md) e [docs/experiments/](docs/experiments/).
 
+## Unidades de aprendizado
+
+Uma unidade estuda um tema com uma parte conceitual (explicações, exemplos e exercícios) antes dos experimentos.
+
+| ID | Unidade | Status |
+|---|---|---|
+| U01 | Contexto e Memória em Sistemas de IA: [Lição 1](docs/units/U01-L1-contexto.md) (Context Engineering) e Lição 2 (Memory Engineering) | planejado |
+
+Ordem de execução: E01-A → U01-L1 → E01-B → U01-L2 → E02/E03.
+
 ## Documentação
 
 - [docs/VISION.md](docs/VISION.md): visão, objetivos e princípios
@@ -37,6 +47,7 @@ Os detalhes ficam em [docs/ROADMAP.md](docs/ROADMAP.md) e [docs/experiments/](do
 - [docs/GLOSSARY.md](docs/GLOSSARY.md): glossário dos conceitos aprendidos
 - [docs/decisions/](docs/decisions/): decisões técnicas (ADRs)
 - [docs/experiments/](docs/experiments/): um documento por experimento
+- [docs/units/](docs/units/): unidades de aprendizado, um documento por lição
 
 ## Preparar o ambiente
 

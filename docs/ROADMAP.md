@@ -9,14 +9,28 @@ Cada etapa usa o que a anterior ensinou. A ordem pode mudar se um experimento mo
 | # | Etapa | O que aprender | Experimentos |
 |---|---|---|---|
 | 1 | Fundamentos | Python moderno, uv, pytest, chamada de API, structured output | E01-A |
-| 2 | Avaliação | golden set, baseline, métricas (acurácia, latência, custo) | E01-B |
-| 3 | Visão | VLM vs Computer Vision clássica, modelo local vs API | E01-B, E02 |
-| 4 | Embeddings e Vector Search | representação vetorial, similaridade, nearest neighbor, data leakage | E03 |
-| 5 | RAG | recuperação de informação, respostas com fonte | a definir |
-| 6 | Tool Calling e Agents | modelo escolhendo e chamando funções | a definir |
-| 7 | Memory e Multi-Agent | só se os experimentos anteriores mostrarem necessidade | — |
+| 2 | Contexto | como o contexto chega ao modelo, tokens, context window, context engineering | U01-L1 |
+| 3 | Avaliação | golden set, baseline, métricas (acurácia, latência, custo) | E01-B |
+| 4 | Memória e recuperação | contexto vs memória, summarization, embeddings, RAG, memória persistente, como alternativas investigadas | U01-L2 |
+| 5 | Visão | VLM vs Computer Vision clássica, modelo local vs API | E01-B, E02 |
+| 6 | Embeddings de imagem e Vector Search | image embeddings, similaridade, nearest neighbor, data leakage | E03 |
+| 7 | Tool Calling e Agents | modelo escolhendo e chamando funções | a definir |
+| 8 | Multi-Agent | só se os experimentos anteriores mostrarem necessidade | — |
+
+Ordem de execução: **E01-A → U01-L1 → E01-B → U01-L2 → E02/E03.** A unidade U01 foi intercalada pelo [ADR 0002](decisions/0002-unidades-de-aprendizado.md).
 
 **Fora do escopo por enquanto:** treinamento e fine-tuning de modelos (o hardware não comporta) e frameworks de abstração como LangChain.
+
+## Unidades de aprendizado
+
+Uma unidade tem uma parte conceitual (explicações, exemplos e exercícios, sem código) antes dos experimentos. Formato definido no [ADR 0002](decisions/0002-unidades-de-aprendizado.md).
+
+### U01: Contexto e Memória em Sistemas de IA (planejado)
+
+- **Objetivo:** entender como contexto e memória funcionam em assistentes e agentes, o que resolvem, quanto custam e onde falham.
+- **Corpus:** documentação do próprio Lab, mais texto sintético quando faltar volume. Sem dados de outros projetos.
+- **Lição 1, Context Engineering** (planejado, depois do E01-A): [units/U01-L1-contexto.md](units/U01-L1-contexto.md)
+- **Lição 2, Memory Engineering** (ideia, depois do E01-B): investigar quando summarization, memória persistente, embeddings e RAG resolvem um problema real e quando não são necessários. Documento criado só ao começar a lição.
 
 ## Experimentos
 
@@ -27,7 +41,7 @@ Cada etapa usa o que a anterior ensinou. A ordem pode mudar se um experimento mo
 - **Fora do escopo:** avaliação com dataset.
 - Documento: [experiments/E01-banner-vlm.md](experiments/E01-banner-vlm.md)
 
-### E01-B: VLM vs Apple Vision OCR (planejado, só depois do E01-A)
+### E01-B: VLM vs Apple Vision OCR (planejado, depois do E01-A e da U01-L1)
 
 - **Pergunta:** um VLM lê o nome da rua no banner melhor que o OCR tradicional?
 - **O que construir:** golden set com cerca de 50 imagens rotuladas à mão, comparação com o baseline do Apple Vision, relatório com acerto, latência e custo.
@@ -51,4 +65,4 @@ Cada etapa usa o que a anterior ensinou. A ordem pode mudar se um experimento mo
 
 - **Cascata:** a CV clássica responde primeiro e o VLM só é chamado quando a confiança é baixa. Estuda a troca entre custo e precisão.
 - **Harness de avaliação compartilhado:** extrair para `lab/` quando três experimentos repetirem o mesmo código de avaliação.
-- **RAG:** exige montar antes um corpus com fontes legítimas. As 12 descobertas do projeto antigo são poucas para a busca ser um problema interessante.
+- **RAG sobre dados do jogo:** exige um corpus com fontes legítimas. As 12 descobertas do projeto antigo são poucas para a busca ser um problema interessante. A U01-L2 estuda RAG antes, com a documentação do Lab como corpus.
