@@ -14,7 +14,7 @@ Cada etapa usa o que a anterior ensinou. A ordem pode mudar se um experimento mo
 | 4 | Memória e recuperação | contexto vs memória, summarization, embeddings, RAG, memória persistente, como alternativas investigadas | U01-L2 |
 | 5 | Visão | VLM vs Computer Vision clássica, modelo local vs API | E01-B, E02 |
 | 6 | Embeddings de imagem e Vector Search | image embeddings, similaridade, nearest neighbor, data leakage | E03 |
-| 7 | Tool Calling e Agents | modelo escolhendo e chamando funções | a definir |
+| 7 | Integrações, Tool Calling e Agents | tools/functions, conectores, plugins, autenticação, permissões e o modelo escolhendo e chamando ferramentas | U02-C1 |
 | 8 | Multi-Agent | só se os experimentos anteriores mostrarem necessidade | — |
 
 Ordem de execução: **E01-A → U01-L1 → E01-B → U01-L2 → E02/E03.** A unidade U01 foi intercalada pelo [ADR 0002](decisions/0002-unidades-de-aprendizado.md).
@@ -31,6 +31,14 @@ Uma unidade tem uma parte conceitual (explicações, exemplos e exercícios, sem
 - **Corpus:** documentação do próprio Lab, mais texto sintético quando faltar volume. Sem dados de outros projetos.
 - **Lição 1, Context Engineering** (planejado, depois do E01-A): [units/U01-L1-contexto.md](units/U01-L1-contexto.md)
 - **Lição 2, Memory Engineering** (ideia, depois do E01-B): investigar quando summarization, memória persistente, embeddings e RAG resolvem um problema real e quando não são necessários. Documento criado só ao começar a lição.
+
+### U02: Integrações e ferramentas (planejado, depois de E03)
+
+- **Objetivo:** entender como aplicações de IA acessam serviços externos e distinguir conceitos que parecem iguais, mas ocupam camadas diferentes.
+- **Conteúdo:** tools/functions (operações que o modelo pode solicitar), connectors (integrações/adaptadores que dão acesso a serviços e dados), plugins (pacotes de integração ou workflows; o significado varia conforme a plataforma) e a relação entre essas peças. Separar também a decisão do modelo, a execução pela aplicação e as permissões/autorização do serviço externo.
+- **Exercício prático U02-C1:** usar o conector do GitHub como estudo de caso para consultar um repositório, identificar quais ações são leitura ou escrita e mapear o caminho entre pedido do usuário, ferramenta disponível, conector, API do GitHub e resultado. Comparar com uma tool/function implementada diretamente pela aplicação e com um plugin que empacota um workflow.
+- **Pergunta central:** o que exatamente o modelo invoca, quem executa a ação e onde ficam autenticação, autorização e limites de acesso?
+- **Escopo:** exercício conceitual e de observação primeiro; não criar integração própria nem conceder permissões adicionais sem necessidade.
 
 ## Experimentos
 
