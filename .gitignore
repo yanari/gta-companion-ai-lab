@@ -1,0 +1,30 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Material do jogo: nunca commitar imagens ou vídeos (repositório público)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.heic
+*.mp4
+*.mov
+
+# Dados locais e saídas brutas (resultados agregados ficam em experiments/*/results/)
+data/
+*.local.jsonl
+
+# Sistema e editores
+.DS_Store
+.idea/
+.vscode/
