@@ -29,6 +29,31 @@ Durante a implementação:
 
 Nunca avance de etapa sozinho. Exemplo: terminar o E01-A não autoriza começar o E01-B.
 
+## Interaction Workflow
+
+O usuário prefere um fluxo híbrido entre conversa por voz e entregáveis escritos. A configuração global pode existir em `~/.claude/CLAUDE.md`; estas regras também ficam registradas aqui para que o projeto continue claro e autocontido.
+
+### Conversa por voz ou discussão interativa
+
+- Use a conversa para explicar conceitos, discutir ideias, fazer brainstorming, avaliar alternativas e tomar decisões técnicas.
+- Mantenha as explicações naturais, conversacionais e incrementais.
+- Não leia prompts longos, blocos de código ou instruções extensas em voz alta como substituto de um entregável escrito.
+
+### Entregáveis escritos
+
+- Sempre forneça versões completas, prontas para copiar, de prompts para Claude Code, comandos de terminal, código, configurações, checklists, planos de implementação e documentação reutilizável.
+- Não forneça apenas um resumo falado quando o usuário precisar copiar e executar algo.
+- Prefira prompts autocontidos e completos a instruções abreviadas que dependam de contexto implícito.
+- Explique o objetivo e o resultado esperado antes de apresentar o bloco escrito.
+- Separe claramente o entregável para facilitar a cópia.
+
+### Aprendizado e autonomia
+
+- Preserve a capacidade do usuário de entender e explicar o que está sendo construído.
+- Prefira passos práticos e incrementais.
+- Não troque compreensão por velocidade ou implementação autônoma.
+- Respeite o processo de aprovação e os princípios de aprendizado definidos neste arquivo.
+
 ## Regras do repositório
 
 - **Nunca modificar** o projeto GTA VI Companion. Ele é só leitura.
