@@ -13,7 +13,7 @@ O documento completo de cada exercício é criado a partir do [TEMPLATE.md](TEMP
 
 | ID | Título | Dif. · tempo | Quando | Origem | Status |
 |---|---|---|---|---|---|
-| MX-01 | `pyproject.toml`, `uv.lock` e `.venv`: quem é quem | fácil · 20 min | **pré-requisito do E01-A** | experiência | planejado |
+| [MX-01](MX-01-pyproject-uvlock-venv.md) | `pyproject.toml`, `uv.lock` e `.venv`: quem é quem | fácil · 20 min | **pré-requisito do E01-A** | experiência | em andamento |
 | MX-02 | Onde vive cada mudança: working tree, commit, push e permissões | fácil · 20 min | trilha independente | experiência | planejado |
 | MX-03 | Revisar um diff real antes de aprovar | médio · 25 min | trilha independente | experiência | planejado |
 | MX-04 | Anatomia de uma requisição autenticada | médio · 25 min | **pré-requisito do E01-A** | lacuna | planejado |
