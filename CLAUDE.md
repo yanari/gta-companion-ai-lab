@@ -39,6 +39,7 @@ Outros agentes, ferramentas ou máquinas não carregam o arquivo global. Para el
 - Prompts, comandos, código, configurações e documentação vão sempre por escrito, completos e prontos para copiar, com o objetivo explicado antes.
 - Compreensão vale mais que velocidade.
 - Commits, pushes e alterações no GitHub só com autorização prévia.
+- **Sincronizar antes de editar.** Mais de um agente altera este repositório: o Claude Code, localmente, e o ChatGPT, direto no GitHub pelo conector. Quem trabalha localmente roda `git fetch` e, se `origin/main` estiver à frente, `git pull` antes de editar qualquer arquivo. Quem commita direto no GitHub parte da versão mais recente de `main`. Se um push for recusado, mostre o commit remoto antes de juntar; conflitos de conteúdo são resolvidos pela dona do projeto, não por escolha automática de um lado.
 
 Neste laboratório, o "Processo de trabalho" acima é mais rígido que a regra global: conceito novo sempre passa pelos seis passos antes de virar código.
 
