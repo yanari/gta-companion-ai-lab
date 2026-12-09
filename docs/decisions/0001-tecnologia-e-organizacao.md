@@ -1,6 +1,6 @@
 # 0001. Tecnologia e organização inicial
 
-- Status: aceito
+- Status: aceito (item 4 substituído pelo [ADR 0004](0004-gemini-free-tier-como-primeiro-provedor.md))
 - Data: 2026-12-08
 
 ## Contexto
@@ -14,7 +14,7 @@ O AI Lab começa do zero, como laboratório de aprendizado e portfólio público
 | 1 | **Python 3.12** | O ecossistema de IA (PyTorch, transformers, MLX) costuma demorar a suportar versões novas. A 3.14 da máquina pode quebrar instalações nos experimentos E02/E03. |
 | 2 | **uv** para versão do Python, ambiente virtual e dependências | Uma ferramenta só substitui pyenv + venv + pip, com lockfile (`uv.lock`) que garante builds reproduzíveis. É o equivalente mais próximo de `npm`/`pnpm`. |
 | 3 | **pytest** para testes | Padrão de fato em Python, sintaxe simples (`assert`). |
-| 4 | **Anthropic API** como primeiro provedor, via SDK oficial | Uma API só reduz o que precisa ser aprendido de uma vez. A chamada fica isolada numa função por experimento, o que permite comparar outros provedores depois. |
+| 4 | ~~**Anthropic API** como primeiro provedor~~ (substituído pelo ADR 0004: Gemini API, free tier), via SDK oficial | Uma API só reduz o que precisa ser aprendido de uma vez. A chamada fica isolada numa função por experimento, o que permite comparar outros provedores depois. |
 | 5 | **Sem frameworks de abstração** (LangChain, LlamaIndex etc.) | O objetivo é entender o que acontece por baixo. Frameworks podem ser avaliados depois, num experimento próprio. |
 | 6 | **Sem multi-provedor por enquanto** | Não existe ainda um experimento que compare provedores. |
 | 7 | **Um diretório por experimento**, sem importações entre eles | Experimentos ficam legíveis isoladamente e podem ser abandonados sem efeito nos outros. |

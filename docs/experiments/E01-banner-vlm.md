@@ -24,7 +24,7 @@ Quando o jogador entra numa rua, o GTA VI mostra um banner com o nome dela perto
 
 **Escopo:**
 - receber uma imagem;
-- enviar para um VLM pela Anthropic API;
+- enviar para um VLM pela Gemini API, no free tier (ADR 0004);
 - fazer uma pergunta sobre o conteúdo visual;
 - receber uma resposta estruturada em JSON;
 - validar essa resposta;
@@ -45,7 +45,8 @@ Quando o jogador entra numa rua, o GTA VI mostra um banner com o nome dela perto
 - como obter JSON (instrução no prompt, tool use ou outro mecanismo da API);
 - como validar o JSON (validação manual ou com uma biblioteca);
 - qual modelo usar na primeira chamada;
-- como testar sem gastar créditos da API.
+- como testar sem gastar a cota do free tier (ver DS-03);
+- como respeitar o limite de pedidos por minuto.
 
 **Critério de conclusão:** o script funciona com uma imagem real, e eu consigo explicar cada parte dele e alterar a pergunta e o formato da resposta sozinha.
 
@@ -59,7 +60,7 @@ Começa só depois do E01-A.
 - construir um golden set com cerca de 50 imagens rotuladas à mão (rótulos em `datasets/`, imagens lidas de `GTA_COMPANION_DATA_DIR`);
 - incluir casos difíceis: sem banner, mapa de pausa, rota de GPS ativa;
 - comparar a leitura do VLM com o baseline do Apple Vision;
-- medir taxa de acerto, latência e custo;
+- medir taxa de acerto, latência e custo. No free tier o custo em dinheiro é zero, então medir **tokens por imagem** e calcular quanto custaria na tabela paga;
 - gerar um relatório com resultados, limitações e possíveis melhorias.
 
 **A definir antes de rodar:** como comparar nomes (exato ou normalizado), critério de sucesso e quais modelos comparar.

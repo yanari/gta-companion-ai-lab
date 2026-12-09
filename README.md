@@ -36,8 +36,13 @@ Uma unidade estuda um tema com uma parte conceitual (explicações, exemplos e e
 | ID | Unidade | Status |
 |---|---|---|
 | U01 | Contexto e Memória em Sistemas de IA: [Lição 1](docs/units/U01-L1-contexto.md) (Context Engineering) e Lição 2 (Memory Engineering) | planejado |
+| U02 | Integrações e ferramentas; Tool Calling e Single Agent; Multi-Agent Systems | ideia |
 
-Ordem de execução: E01-A → U01-L1 → E01-B → U01-L2 → E02/E03.
+Ordem de execução: E01-A → U01-L1 → E01-B → U01-L2 → E02/E03 → U02.
+
+## Exercícios
+
+Micro-exercícios (10–30 min) e desafios práticos (30–90 min) nascidos de dificuldades reais do desenvolvimento do Lab: ambiente Python, git, HTTP, validação, testes e métricas. Índice em [docs/exercises/](docs/exercises/README.md).
 
 ## Documentação
 
@@ -48,6 +53,7 @@ Ordem de execução: E01-A → U01-L1 → E01-B → U01-L2 → E02/E03.
 - [docs/decisions/](docs/decisions/): decisões técnicas (ADRs)
 - [docs/experiments/](docs/experiments/): um documento por experimento
 - [docs/units/](docs/units/): unidades de aprendizado, um documento por lição
+- [docs/exercises/](docs/exercises/README.md): micro-exercícios e desafios práticos
 
 ## Preparar o ambiente
 

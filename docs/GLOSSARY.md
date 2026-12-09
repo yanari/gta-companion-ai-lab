@@ -6,9 +6,13 @@ Os itens marcados **(a aprofundar)** são definições iniciais. Eles serão ree
 
 ## Fundamentos
 
-**API (Application Programming Interface)**: forma de um programa conversar com outro. Aqui, enviamos uma requisição HTTP para a Anthropic com texto e imagem e recebemos a resposta do modelo.
+**API (Application Programming Interface)**: forma de um programa conversar com outro. Aqui, enviamos uma requisição HTTP para a Gemini API (Google) com texto e imagem e recebemos a resposta do modelo.
 
 **SDK (Software Development Kit)**: biblioteca oficial que facilita usar uma API. Ela cuida de autenticação, formato das requisições e erros.
+
+**Free tier**: faixa gratuita de uso de uma API, com limites (por exemplo, pedidos por minuto e por dia). Passar do limite gera erro `429`, não cobrança.
+
+**Rate limit**: limite de quantos pedidos uma API aceita num intervalo de tempo.
 
 **Token**: pedaço de texto (ou de imagem) que o modelo processa. O custo e o limite de tamanho das chamadas são medidos em tokens. **(a aprofundar no E01-A)**
 

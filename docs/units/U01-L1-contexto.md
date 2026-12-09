@@ -2,7 +2,7 @@
 
 - Unidade: U01, Contexto e Memória em Sistemas de IA
 - Status: planejado
-- Pré-requisito: E01-A concluído (saber fazer uma chamada à Anthropic API)
+- Pré-requisito: E01-A concluído (saber fazer uma chamada à Gemini API)
 - Estimativa: parte conceitual em 2 sessões de ~1h30; experimentos em 2 a 3 sessões
 - Datas: início — · fim —
 - Formato: [ADR 0002](../decisions/0002-unidades-de-aprendizado.md)
@@ -31,10 +31,16 @@ Ao final, você deve conseguir:
 
 **Explicação.** Uma chamada à API é *stateless* (sem estado): o modelo recebe uma requisição, gera uma resposta e esquece tudo. Não existe uma "sessão" guardada no servidor. Quando um chat parece lembrar da mensagem anterior, é porque **a aplicação reenviou** essa mensagem.
 
-Na Anthropic API, uma requisição tem:
+Uma requisição tem duas partes. Os nomes mudam de provedor para provedor, mas a ideia é a mesma:
 
-- `system`: instruções gerais, fora da conversa;
-- `messages`: a lista de turnos, cada um com um papel (`role`): `user` (quem pergunta) ou `assistant` (o que o modelo respondeu antes).
+| Parte | Gemini API (usada no Lab) | Anthropic API |
+|---|---|---|
+| Instruções gerais, fora da conversa | `system_instruction` | `system` |
+| Lista de turnos | `contents` | `messages` |
+| Papel de quem pergunta | `user` | `user` |
+| Papel do modelo (o que ele respondeu antes) | `model` | `assistant` |
+
+Nos exemplos abaixo, `system` e `assistant` são usados como nomes genéricos.
 
 **Exemplo.** Uma conversa de três turnos, vista pelo modelo no terceiro turno:
 
@@ -238,7 +244,16 @@ Cada experimento testa uma hipótese da Parte A e compara com um baseline. O des
 
 - Todos os exercícios da Parte A respondidos com minhas palavras e discutidos.
 - Os quatro experimentos rodados, com documento em `docs/experiments/` e resultados agregados.
-- Consigo explicar, sem consultar este documento, a diferença entre contexto disponível e utilizado, e por que a context window não mede capacidade real.
+- Verificação de compreensão abaixo concluída.
+
+## Verificação de compreensão
+
+Proporcional à atividade ([ADR 0003](../decisions/0003-exercicios-e-verificacao-de-compreensao.md)). Marque "não se aplica" com o motivo quando for o caso.
+
+- **Explicar:** sem consultar este documento, a diferença entre contexto disponível e utilizado, e por que a context window não mede capacidade real.
+- **Prever:** antes de rodar o C3, prever em que posição e em que tamanho de contexto a acurácia cai primeiro.
+- **Modificar:** reescrever a requisição do exercício 1 do módulo A8 aplicando o que os experimentos mostraram.
+- **Defender:** justificar, contra a alternativa "mandar tudo no contexto", a montagem de contexto escolhida.
 
 ## Termos para o glossário
 

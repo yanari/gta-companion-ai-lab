@@ -9,8 +9,10 @@ Regras:
 
 | # | Decisão | Status |
 |---|---|---|
-| [0001](0001-tecnologia-e-organizacao.md) | Tecnologia e organização inicial | aceito |
+| [0001](0001-tecnologia-e-organizacao.md) | Tecnologia e organização inicial | aceito (item 4 substituído por 0004) |
 | [0002](0002-unidades-de-aprendizado.md) | Unidades de aprendizado (`docs/units/`) e U01 no roadmap | aceito |
+| [0003](0003-exercicios-e-verificacao-de-compreensao.md) | Exercícios (`docs/exercises/`, `exercises/`), verificação de compreensão e U02 no roadmap | aceito |
+| [0004](0004-gemini-free-tier-como-primeiro-provedor.md) | Gemini API (free tier) como primeiro provedor, no lugar da Anthropic | aceito |
 
 ## Modelo
 

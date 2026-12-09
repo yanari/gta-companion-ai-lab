@@ -15,9 +15,11 @@ gta-companion-ai-lab/
 │   ├── VISION.md · ROADMAP.md · ARCHITECTURE.md · GLOSSARY.md
 │   ├── decisions/          ADRs numerados
 │   ├── experiments/        um documento por experimento + TEMPLATE.md
-│   └── units/              unidades de aprendizado, um documento por lição
+│   ├── units/              unidades de aprendizado, um documento por lição
+│   └── exercises/          índice de exercícios + TEMPLATE.md; um documento por exercício iniciado
 ├── datasets/               rótulos e manifestos em texto; nunca imagens
 ├── experiments/            uma pasta por experimento, independente
+├── exercises/              código dos desafios práticos, uma pasta por desafio
 └── tests/                  testes do ambiente e, no futuro, de código compartilhado
 ```
 
@@ -33,7 +35,8 @@ Um experimento não importa código de outro. Se um código se repetir em três 
 
 ## Integração com IA
 
-- Usamos o SDK oficial da Anthropic, adicionado no E01-A.
+- Usamos a Gemini API no free tier, com o SDK oficial `google-genai`, adicionado no E01-A ([ADR 0004](decisions/0004-gemini-free-tier-como-primeiro-provedor.md)).
+- O free tier tem limite de pedidos por minuto: scripts que processam várias imagens esperam entre as chamadas.
 - Cada experimento concentra a chamada ao modelo numa função pequena e explícita, por exemplo `ask_vlm(image, question) -> dict`. Assim dá para trocar de modelo ou provedor sem reescrever o resto.
 - Não existe camada multi-provedor. Ela só será criada se um experimento comparar provedores de fato.
 
@@ -54,12 +57,12 @@ GTA VI Companion (outro repositório, só leitura)        AI Lab (este repositó
 
 ## Configuração e segredos
 
-- `.env` (fora do git) guarda `ANTHROPIC_API_KEY` e `GTA_COMPANION_DATA_DIR`.
+- `.env` (fora do git) guarda `GEMINI_API_KEY` e `GTA_COMPANION_DATA_DIR`.
 - `.env.example` (no git) documenta as variáveis sem valores reais.
 
 ## Testes
 
-- `uv run pytest` roda os testes de `tests/` e de `experiments/`.
+- `uv run pytest` roda os testes de `tests/`, `experiments/` e `exercises/`.
 - Testes que chamam a API real ou leem os dados de gameplay serão marcados para rodar à parte. Assim o conjunto padrão continua rápido, gratuito e roda sem os dados. A forma de marcar será decidida no E01-A.
 
 ## Fora da arquitetura por enquanto

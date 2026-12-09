@@ -16,4 +16,4 @@ dev = ["pytest>=8"]
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "experiments"]
+testpaths = ["tests", "experiments", "exercises"]

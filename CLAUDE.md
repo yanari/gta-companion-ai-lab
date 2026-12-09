@@ -51,13 +51,17 @@ Neste laboratório, o "Processo de trabalho" acima é mais rígido que a regra g
 - Python 3.12, uv, pytest. SDKs oficiais, sem LangChain ou frameworks parecidos.
 - **Nova dependência só com justificativa e aprovação.** Adicione com `uv add`, explicando por que é necessária.
 - Não criar infraestrutura para problemas que ainda não existem. `lab/` (código compartilhado) só nasce quando um código se repetir em pelo menos 3 experimentos.
-- Integração com a Anthropic API fica isolada num ponto do código de cada experimento, para facilitar comparações futuras. Não implementar multi-provedor.
+- Provedor atual: **Gemini API no free tier**, com o SDK `google-genai` (ADR 0004). A chamada ao modelo fica isolada num ponto do código de cada experimento, para facilitar comparações futuras. Não implementar multi-provedor.
+- **Custo zero por padrão.** Nunca ativar faturamento, usar modelo pago ou gastar créditos sem decisão explícita dela (registrada em ADR). Respeitar os limites do free tier (pedidos por minuto).
+- Só enviar ao free tier conteúdo que pode ser visto pelo Google (screenshots do jogo, sim; dados pessoais ou credenciais, nunca).
 
 ## Documentação
 
 - Em português brasileiro. Termos técnicos ficam em inglês, com explicação em português.
 - Cada experimento tem um documento em `docs/experiments/` seguindo `TEMPLATE.md`.
 - Unidades de aprendizado ficam em `docs/units/`, um documento por lição (`UXX-LY-<tema>.md`): parte conceitual (explicações, exemplos e exercícios, sem código) antes dos experimentos. Experimentos de unidade usam IDs como `U01-C3` e seguem as regras de qualquer experimento. Ver ADR 0002.
+- Exercícios (micro-exercícios `MX-NN` e desafios `DS-NN`) têm índice em `docs/exercises/README.md`. O documento completo, a partir de `docs/exercises/TEMPLATE.md`, só é criado quando o exercício começa, e o código dos desafios fica em `exercises/<id>_<nome>/`. Não entregar a solução antes da tentativa dela: primeiro a pergunta, depois "Minha resposta", depois a discussão. Ver ADR 0003.
+- Exercícios, lições e experimentos terminam com a verificação de compreensão (explicar, prever, modificar, defender), aplicada de forma proporcional à atividade.
 - Decisões técnicas relevantes viram ADR em `docs/decisions/` (próximo número livre).
 - Conceito novo aprendido entra em `docs/GLOSSARY.md`.
 - Vocabulário de status: **ideia** · **planejado** · **em andamento** · **concluído** · **abandonado** (com motivo).
