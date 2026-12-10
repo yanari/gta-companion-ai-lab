@@ -25,6 +25,7 @@ O documento completo de cada exercício é criado a partir do [TEMPLATE.md](TEMP
 | DS-03 | Testar sem gastar créditos | difícil · 60 min | durante o E01-A | lacuna | planejado |
 | DS-04 | Normalizar nomes de rua | médio · 45–60 min | antes do E01-B | lacuna | planejado |
 | DS-05 | Métricas a partir de resultados fictícios | médio · 60 min | antes do E01-B | lacuna | planejado |
+| DS-06 | Quando a IA interpreta errado? Ambiguidade e grounding espacial | médio · 60–90 min | depois da U01-L1 | experiência | planejado |
 
 Só **MX-01** e **MX-04** (~45 min) precisam vir antes do E01-A. Os outros não bloqueiam experimentos.
 
@@ -126,3 +127,14 @@ Só **MX-01** e **MX-04** (~45 min) precisam vir antes do E01-A. Os outros não 
 - **Tarefa:** ler um JSONL de resultados inventados e calcular as métricas.
 - **Concluído quando:** um caso calculado à mão bate com o resultado do código.
 - **Observação:** pode ser absorvido pelo E01-B se a execução mostrar que os dois se repetem. A decisão é tomada no começo do E01-B.
+
+
+### DS-06: Quando a IA interpreta errado? Ambiguidade e grounding espacial
+
+- **Motivação:** uma instrução de localização no jogo mencionava a placa de identificação de Belleville. A expressão foi interpretada como se pudesse indicar uma placa direcional, alterando a leitura do trajeto. O episódio levanta a hipótese de que uma interpretação inicial equivocada de um objeto ou termo pode contaminar o raciocínio espacial posterior.
+- **Objetivo:** investigar como diferentes LLMs interpretam instruções com ambiguidade linguística e referências visuais, se distinguem evidência de suposição e se reconhecem quando precisam pedir esclarecimentos.
+- **Pergunta antes:** "O modelo está identificando o que a fonte realmente mostra e diz, ou está completando as lacunas com uma narrativa plausível?"
+- **Tarefa:** apresentar as mesmas imagens e instruções, sem revelar a interpretação da usuária, a Gemini, GPT e Claude em conversas separadas. Pedir que cada modelo explique o trajeto, identifique possíveis ambiguidades e diferencie observações de inferências. Comparar as respostas e, quando possível, verificar a referência espacial no jogo.
+- **Critérios de avaliação:** identificação da placa como sinal de identificação de Belleville (e não assumir que é direcional); reconhecimento de ambiguidades; suposições não sustentadas; pedido de esclarecimento; consistência entre evidências e conclusão. Separar o que é sustentado pelo texto, pelas imagens e pelo ambiente do jogo.
+- **Conceitos:** ambiguity resolution, premature disambiguation, ambiguity collapse, visual grounding, spatial reasoning e uncertainty calibration.
+- **Concluído quando:** existe uma comparação reproduzível dos três modelos, com prompts e condições registrados, evidências separadas de inferências e análise dos erros e incertezas. Nenhum modelo é tratado automaticamente como ground truth.
