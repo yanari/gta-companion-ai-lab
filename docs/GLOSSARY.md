@@ -1,51 +1,51 @@
-# Glossário
+# Glossary
 
-Conceitos técnicos do laboratório, explicados em português. Os termos ficam em inglês porque é assim que aparecem na documentação e no código.
+Technical concepts of the lab, explained in plain words.
 
-Os itens marcados **(a aprofundar)** são definições iniciais. Eles serão reescritos, com minhas palavras, depois do experimento que os usa.
+Items marked **(to be expanded)** are first definitions. They will be rewritten in my own words after the experiment that uses them.
 
-## Fundamentos
+## Fundamentals
 
-**API (Application Programming Interface)**: forma de um programa conversar com outro. Aqui, enviamos uma requisição HTTP para a Gemini API (Google) com texto e imagem e recebemos a resposta do modelo.
+**API (Application Programming Interface)**: a way for one program to talk to another. Here, we send an HTTP request to the Gemini API (Google) with text and an image and get the model's answer back.
 
-**SDK (Software Development Kit)**: biblioteca oficial que facilita usar uma API. Ela cuida de autenticação, formato das requisições e erros.
+**SDK (Software Development Kit)**: an official library that makes an API easier to use. It handles authentication, request format and errors.
 
-**Free tier**: faixa gratuita de uso de uma API, com limites (por exemplo, pedidos por minuto e por dia). Passar do limite gera erro `429`, não cobrança.
+**Free tier**: the free usage band of an API, with limits (for example, requests per minute and per day). Going over the limit returns a `429` error, not a charge.
 
-**Rate limit**: limite de quantos pedidos uma API aceita num intervalo de tempo.
+**Rate limit**: how many requests an API accepts in a given time window.
 
-**Token**: pedaço de texto (ou de imagem) que o modelo processa. O custo e o limite de tamanho das chamadas são medidos em tokens. **(a aprofundar no E01-A)**
+**Token**: a piece of text (or of an image) that the model processes. The cost and the size limit of calls are measured in tokens. **(to be expanded in E01-A)**
 
-**Structured output**: pedir ao modelo uma resposta num formato definido, como JSON com campos fixos, em vez de texto livre. Facilita usar a resposta no código e validar se está correta. **(a aprofundar no E01-A)**
+**Structured output**: asking the model for an answer in a defined format, such as JSON with fixed fields, instead of free text. It makes the answer easier to use in code and to validate. **(to be expanded in E01-A)**
 
-## Visão
+## Vision
 
-**Computer Vision (CV) clássica**: técnicas de visão que não aprendem com dados, como detectar círculos, contornos e cores com regras. Exemplo: o detector de minimapa do GTA VI Companion, feito com OpenCV.
+**Classical Computer Vision (CV)**: vision techniques that don't learn from data, such as detecting circles, contours and colors with rules. Example: the GTA VI Companion minimap detector, built with OpenCV.
 
-**OCR (Optical Character Recognition)**: extrair texto de uma imagem. O baseline do Lab é o Apple Vision, OCR que roda localmente no macOS.
+**OCR (Optical Character Recognition)**: extracting text from an image. The Lab's baseline is Apple Vision, an OCR that runs locally on macOS.
 
-**VLM (Vision-Language Model)**: modelo que recebe imagem e texto e responde em texto. Dá para perguntar "qual rua aparece nesta tela?". **(a aprofundar no E01-A)**
+**VLM (Vision-Language Model)**: a model that takes an image and text and answers in text. You can ask "which street appears on this screen?". **(to be expanded in E01-A)**
 
-**Multimodal**: modelo ou entrada que mistura tipos de dado, como texto e imagem juntos.
+**Multimodal**: a model or input that mixes data types, such as text and image together.
 
-## Avaliação
+## Evaluation
 
-**Baseline**: método de referência para comparar um resultado novo. Sem baseline, "80 % de acerto" não diz se é bom ou ruim.
+**Baseline**: a reference method for comparing a new result. Without a baseline, "80% accuracy" doesn't tell you whether that is good or bad.
 
-**Golden set**: conjunto pequeno de exemplos com a resposta correta conferida à mão. Serve de régua para medir qualquer método. **(a aprofundar no E01-B)**
+**Golden set**: a small set of examples whose correct answers were checked by hand. It is the ruler for measuring any method. **(to be expanded in E01-B)**
 
-**Ground truth**: a resposta correta de um exemplo, usada para medir acerto.
+**Ground truth**: the correct answer for an example, used to measure accuracy.
 
-**Acurácia (accuracy)**: proporção de respostas corretas sobre o total.
+**Accuracy**: the share of correct answers over the total.
 
-**Latência**: tempo entre enviar a pergunta e receber a resposta.
+**Latency**: the time between sending the question and receiving the answer.
 
 ## Embeddings (E03)
 
-**Embedding**: lista de números (vetor) que representa o significado de um texto ou imagem. Coisas parecidas ficam com vetores próximos. **(a aprofundar no E03)**
+**Embedding**: a list of numbers (a vector) that represents the meaning of a text or image. Similar things end up with close vectors. **(to be expanded in E03)**
 
-**Similaridade de cosseno**: medida de quanto dois vetores apontam na mesma direção. Vai de -1 a 1; quanto mais perto de 1, mais parecidos.
+**Cosine similarity**: how much two vectors point in the same direction. It ranges from -1 to 1; the closer to 1, the more similar.
 
-**Nearest neighbor**: dado um exemplo novo, encontrar o exemplo conhecido mais parecido e usar o rótulo dele.
+**Nearest neighbor**: given a new example, find the most similar known example and use its label.
 
-**Data leakage**: quando informação dos dados de teste "vaza" para o treino ou a referência, inflando o resultado. Exemplo: avaliar com um frame quase idêntico a outro que já está na base de referência.
+**Data leakage**: when information from the test data "leaks" into the training or reference data, inflating the result. Example: evaluating with a frame that is almost identical to one already in the reference set.

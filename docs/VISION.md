@@ -1,54 +1,54 @@
-# Visão
+# Vision
 
-> Documento vivo. Criado em 2026-12-08.
+> Living document. Created on 2026-12-08.
 
-## Em uma frase
+## In one sentence
 
-Um laboratório para aprender quando a Inteligência Artificial resolve melhor um problema de jogo, e quando não resolve, sempre comparando com um baseline.
+A lab for learning when Artificial Intelligence solves a game problem better, and when it doesn't, always compared against a baseline.
 
-## Por que este laboratório existe
+## Why this lab exists
 
-1. **Aprender AI Engineering construindo.** Entender como os sistemas funcionam por dentro, não só integrar uma API.
-2. **Ter critério de engenharia.** Saber escolher entre IA e métodos tradicionais olhando para precisão, custo e latência.
-3. **Formar um portfólio.** Mostrar capacidade de pesquisar, medir, decidir e documentar.
+1. **Learn AI Engineering by building.** Understand how these systems work inside, not just how to call an API.
+2. **Develop engineering judgment.** Know how to choose between AI and traditional methods by looking at accuracy, cost and latency.
+3. **Build a portfolio.** Show the ability to research, measure, decide and document.
 
-## Perguntas que guiam o laboratório
+## Questions that guide the lab
 
-- Quando um VLM interpreta uma imagem melhor que um OCR tradicional?
-- Quais são os limites dos modelos multimodais?
-- Quando embeddings conseguem identificar imagens parecidas?
-- Quando RAG realmente agrega valor?
-- Quando um agente é necessário, e quando código convencional resolve melhor?
-- Como equilibrar precisão, custo e latência?
+- When does a VLM read an image better than traditional OCR?
+- What are the limits of multimodal models?
+- When can embeddings identify similar images?
+- When does RAG really add value?
+- When is an agent needed, and when does conventional code do better?
+- How do you balance accuracy, cost and latency?
 
-## Princípios
+## Principles
 
-1. **Pergunta antes de tecnologia.** Todo experimento começa com uma pergunta técnica e uma hipótese, nunca com "vamos usar X".
-2. **Sempre há um baseline.** Um resultado de IA só tem significado comparado a outra coisa: um método clássico, outro modelo, um chute aleatório.
-3. **Medir é obrigatório.** Critérios de avaliação são definidos antes de rodar o experimento.
-4. **Resultado negativo também é resultado.** "O VLM perdeu para o OCR" é um aprendizado válido e fica documentado.
-5. **Fundamentos antes de complexidade.** SDKs oficiais antes de frameworks; numpy antes de banco vetorial; código direto antes de agente.
-6. **Pequeno e verificável.** Cada experimento cabe em poucas sessões de trabalho.
-7. **Entender antes de avançar.** Uma etapa só termina quando eu consigo explicar e modificar o que foi feito.
+1. **Question before technology.** Every experiment starts with a technical question and a hypothesis, never with "let's use X".
+2. **There is always a baseline.** An AI result only means something compared with something else: a classical method, another model, a random guess.
+3. **Measuring is mandatory.** Evaluation criteria are set before the experiment runs.
+4. **A negative result is still a result.** "The VLM lost to OCR" is a valid finding and gets documented.
+5. **Fundamentals before complexity.** Official SDKs before frameworks; numpy before a vector database; plain code before an agent.
+6. **Small and verifiable.** Each experiment fits in a few work sessions.
+7. **Understand before moving on.** A step only ends when I can explain and modify what was built.
 
-## Relação com o GTA VI Companion
+## Relationship with GTA VI Companion
 
-O GTA VI Companion é um projeto anterior, com um pipeline de visão clássica já validado com o jogo. Para o Lab ele é:
+GTA VI Companion is an earlier project, with a classical vision pipeline already validated against the game. For the Lab it is:
 
-- **fonte de dados**: screenshots e observações, lidas sem cópia;
-- **baseline**: OCR com Apple Vision e detecção do minimapa com OpenCV;
-- **fonte de problemas**: limitações já documentadas, como a direção do jogador com ruído e a falta de um mapa de referência.
+- **a data source**: screenshots and observations, read without copying;
+- **a baseline**: OCR with Apple Vision and minimap detection with OpenCV;
+- **a source of problems**: limitations already documented, such as noisy player direction and the lack of a reference map.
 
-O Lab não continua o produto, não herda o roadmap dele e não depende das decisões dele.
+The Lab doesn't continue that product, doesn't inherit its roadmap and doesn't depend on its decisions.
 
-## Restrições
+## Constraints
 
-- MacBook Air M2 com 8 GB de RAM: modelos grandes rodam via API; localmente, só modelos pequenos.
-- Sem treinamento ou fine-tuning de modelos, pelo menos no início.
-- Repositório público: nenhum material do jogo, nenhuma credencial.
+- MacBook Air M2 with 8 GB of RAM: large models run through an API; locally, only small models.
+- No model training or fine-tuning, at least at first.
+- Public repository: no game material, no credentials.
 
-## Como saber se está dando certo
+## How to tell it's working
 
-- Cada experimento concluído tem um documento com pergunta, hipótese, métricas e aprendizados.
-- Consigo explicar com minhas palavras os conceitos do glossário.
-- Consigo modificar um experimento sem ajuda (por exemplo, trocar o modelo ou a métrica).
+- Every finished experiment has a document with question, hypothesis, metrics and findings.
+- I can explain the glossary concepts in my own words.
+- I can modify an experiment without help (for example, swap the model or the metric).

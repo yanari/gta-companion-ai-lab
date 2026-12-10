@@ -1,43 +1,43 @@
-# EXX: Título
+# EXX: Title
 
-- Status: ideia | planejado | em andamento | concluído | abandonado
-- Etapa da trilha: (ver ROADMAP.md)
-- Código: `experiments/exx_nome/`
-- Datas: início AAAA-MM-DD · fim AAAA-MM-DD
+- Status: idea | planned | in progress | done | abandoned
+- Path step: (see ROADMAP.md)
+- Code: `experiments/exx_name/`
+- Dates: start YYYY-MM-DD · end YYYY-MM-DD
 
-## 1. Problema investigado
-Qual problema concreto de jogo estamos olhando.
+## 1. Problem investigated
+Which concrete game problem we are looking at.
 
-## 2. Pergunta e hipótese
-- **Pergunta:** uma frase, respondível com dados.
-- **Hipótese:** o que espero que aconteça, e por quê.
+## 2. Question and hypothesis
+- **Question:** one sentence, answerable with data.
+- **Hypothesis:** what I expect to happen, and why.
 
-## 3. Conceitos técnicos
-Conceitos novos deste experimento, explicados com minhas palavras. Os termos também entram em `docs/GLOSSARY.md`.
+## 3. Technical concepts
+New concepts in this experiment, explained in my own words. The terms also go into `docs/GLOSSARY.md`.
 
-## 4. Metodologia
-- Dados usados (e como foram separados).
+## 4. Methodology
+- Data used (and how it was split).
 - Baseline.
-- Métricas e critério de sucesso, **definidos antes de rodar**.
+- Metrics and success criterion, **defined before running**.
 
-## 5. Implementação
-Arquivos principais, decisões tomadas e alternativas descartadas.
+## 5. Implementation
+Main files, decisions made and alternatives discarded.
 
-## 6. Resultados e métricas
-Tabelas com números. Sem prints do jogo.
+## 6. Results and metrics
+Tables with numbers. No game screenshots.
 
-## 7. Limitações
-O que os resultados não provam.
+## 7. Limitations
+What the results don't prove.
 
-## 8. Aprendizados
-O que eu sei agora que não sabia antes.
+## 8. Findings
+What I know now that I didn't know before.
 
-## 9. Próximas perguntas
-O que este experimento abriu.
+## 9. Next questions
+What this experiment opened up.
 
-## 10. Verificação de compreensão
-Proporcional à atividade (ver ADR 0003). Marque "não se aplica" com o motivo quando for o caso.
-- **Explicar:** consigo explicar o resultado sem consultar este documento?
-- **Prever:** o que acontece se eu mudar o modelo, o prompt ou a métrica?
-- **Modificar:** que parte alterei sozinha?
-- **Defender:** por que esta metodologia e não a principal alternativa?
+## 10. Understanding check
+In proportion to the activity (see ADR 0003). Mark "not applicable" with the reason when that is the case.
+- **Explain:** can I explain the result without looking at this document?
+- **Predict:** what happens if I change the model, the prompt or the metric?
+- **Modify:** which part did I change on my own?
+- **Defend:** why this methodology and not the main alternative?

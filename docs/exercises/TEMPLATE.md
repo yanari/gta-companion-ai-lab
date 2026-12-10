@@ -1,54 +1,54 @@
-# MX-NN / DS-NN: Título
+# MX-NN / DS-NN: Title
 
-- Categoria: micro-exercício | desafio prático
-- Status: ideia | planejado | em andamento | concluído | abandonado
-- Dificuldade: fácil | médio | difícil
-- Tempo estimado: NN min
-- Quando: pré-requisito de … | durante … | depois de … | trilha independente
-- Relação com o roadmap: experimento ou lição que este exercício prepara, complementa ou consolida
-- Origem: experiência | lacuna | sugestão
-- Código (só desafios): `exercises/<id>_<nome>/`
-- Datas: início AAAA-MM-DD · fim AAAA-MM-DD
+- Category: micro-exercise | practical challenge
+- Status: idea | planned | in progress | done | abandoned
+- Difficulty: easy | medium | hard
+- Estimated time: NN min
+- When: prerequisite for … | during … | after … | independent track
+- Relationship with the roadmap: the experiment or lesson this exercise prepares, complements or consolidates
+- Origin: experience | gap | suggestion
+- Code (challenges only): `exercises/<id>_<name>/`
+- Dates: start YYYY-MM-DD · end YYYY-MM-DD
 
-> Este documento é autocontido: dá para usá-lo com outra ferramenta (por exemplo, uma tutora) sem precisar de outros arquivos do Lab.
+> This document is self-contained: it can be used with another tool (for example, a tutor) without needing other Lab files.
 
-## 1. Problema que motivou o exercício
+## 1. Problem that motivated the exercise
 
-A dificuldade real ou a necessidade de um experimento que deu origem a este exercício.
+The real difficulty or the experiment need that gave rise to this exercise.
 
-## 2. Objetivo de aprendizagem
+## 2. Learning goal
 
-O que eu vou conseguir fazer ou explicar ao terminar, inclusive fora deste projeto.
+What I'll be able to do or explain when I finish, including outside this project.
 
-## 3. Conceitos necessários
+## 3. Concepts needed
 
-Explicação curta de cada conceito, com um exemplo. Termos técnicos em inglês, com significado em português.
+A short explanation of each concept, with an example.
 
-## 4. Pergunta para responder antes de começar
+## 4. Question to answer before starting
 
-Uma pergunta que exige raciocinar antes de executar.
+A question that requires thinking before doing.
 
-## 5. Minha resposta
+## 5. My answer
 
-A preencher **antes** de ver qualquer solução.
+To be filled in **before** seeing any solution.
 
-## 6. Tarefa proposta
+## 6. Proposed task
 
-O que fazer, passo a passo, com o resultado esperado. A solução não fica aqui.
+What to do, step by step, with the expected result. The solution doesn't go here.
 
-## 7. Critério de conclusão
+## 7. Completion criterion
 
-Como saber, de forma verificável, que o exercício terminou.
+How to tell, in a verifiable way, that the exercise is finished.
 
-## 8. Verificação de compreensão
+## 8. Understanding check
 
-Proporcional à atividade. Marque "não se aplica" com o motivo quando for o caso.
+In proportion to the activity. Mark "not applicable" with the reason when that is the case.
 
-- **Explicar:** …
-- **Prever:** …
-- **Modificar:** …
-- **Defender:** …
+- **Explain:** …
+- **Predict:** …
+- **Modify:** …
+- **Defend:** …
 
-## 9. Aprendizados
+## 9. Findings
 
-O que eu sei agora que não sabia antes, e onde isso vale além do Lab.
+What I know now that I didn't know before, and where it applies beyond the Lab.

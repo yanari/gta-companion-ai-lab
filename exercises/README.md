@@ -1,9 +1,9 @@
 # exercises/
 
-Código dos desafios práticos (`DS-NN`): uma pasta por desafio, `<id>_<nome>/`, por exemplo `ds02_validador/`, com os testes (`test_*.py`) ao lado.
+Code for the practical challenges (`DS-NN`): one folder per challenge, `<id>_<name>/`, for example `ds02_validator/`, with its tests (`test_*.py`) next to it.
 
-Exercícios não importam código de experimentos, e experimentos não importam código de exercícios (ver `docs/decisions/0003-exercicios-e-verificacao-de-compreensao.md`).
+Exercises don't import code from experiments, and experiments don't import code from exercises (see `docs/decisions/0003-exercises-and-understanding-checks.md`).
 
-A documentação de cada exercício fica em `docs/exercises/`.
+Each exercise's documentation lives in `docs/exercises/`.
 
-Ainda vazio: cada pasta é criada quando o desafio começa.
+Still empty: each folder is created when its challenge starts.

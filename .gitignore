@@ -1,4 +1,4 @@
-# Segredos
+# Secrets
 .env
 .env.*
 !.env.example
@@ -9,7 +9,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Material do jogo: nunca commitar imagens ou vídeos (repositório público)
+# Game material: never commit images or videos (public repository)
 *.png
 *.jpg
 *.jpeg
@@ -20,11 +20,11 @@ __pycache__/
 *.mp4
 *.mov
 
-# Dados locais e saídas brutas (resultados agregados ficam em experiments/*/results/)
+# Local data and raw outputs (aggregated results go in experiments/*/results/)
 data/
 *.local.jsonl
 
-# Sistema e editores
+# OS and editors
 .DS_Store
 .idea/
 .vscode/

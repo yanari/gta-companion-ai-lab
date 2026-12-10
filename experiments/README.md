@@ -1,9 +1,9 @@
 # experiments/
 
-Uma pasta por experimento: `<id>_<nome>/`, por exemplo `e01_banner_vlm/`.
+One folder per experiment: `<id>_<name>/`, for example `e01_banner_vlm/`.
 
-Cada pasta contém os scripts, os testes (`test_*.py`) e `results/` com métricas agregadas. Um experimento não importa código de outro (ver `docs/ARCHITECTURE.md`).
+Each folder holds the scripts, the tests (`test_*.py`) and `results/` with aggregated metrics. An experiment never imports code from another one (see `docs/ARCHITECTURE.md`).
 
-A documentação de cada experimento fica em `docs/experiments/`.
+Each experiment's documentation lives in `docs/experiments/`.
 
-Ainda vazio: o E01-A começa numa sessão própria.
+Still empty: E01-A starts in its own session.

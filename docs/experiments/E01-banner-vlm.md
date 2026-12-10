@@ -1,72 +1,72 @@
-# E01: Leitura de banners de rua com VLM
+# E01: Reading street banners with a VLM
 
-- Status: planejado
-- Etapas da trilha: 1 (Fundamentos), 2 (Avaliação) e 3 (Visão)
-- Código: `experiments/e01_banner_vlm/` (ainda não criado)
-- Datas: início — · fim —
+- Status: planned
+- Path steps: 1 (Fundamentals), 2 (Evaluation) and 3 (Vision)
+- Code: `experiments/e01_banner_vlm/` (not created yet)
+- Dates: start — · end —
 
-O experimento tem duas etapas, feitas **uma de cada vez**. O E01-B só começa depois que o E01-A estiver concluído e entendido.
+The experiment has two stages, done **one at a time**. E01-B only starts after E01-A is done and understood.
 
-## 1. Problema investigado
+## 1. Problem investigated
 
-Quando o jogador entra numa rua, o GTA VI mostra um banner com o nome dela perto do minimapa. O GTA VI Companion lê esse banner com Apple Vision OCR, mas depende de um recorte fixo da tela, de esperar a interface certa (minimapa visível) e de confirmar a leitura duas vezes. A pergunta é se um VLM, que "entende" a imagem inteira, faz isso de forma mais simples ou mais precisa.
+When the player enters a street, GTA VI shows a banner with its name near the minimap. GTA VI Companion reads that banner with Apple Vision OCR, but it depends on a fixed screen crop, on waiting for the right interface (minimap visible) and on confirming the reading twice. The question is whether a VLM, which "understands" the whole image, does this in a simpler or more accurate way.
 
-## 2. Pergunta e hipótese
+## 2. Question and hypothesis
 
-- **Pergunta:** um Vision-Language Model consegue identificar o nome de uma rua numa screenshot do GTA VI?
-- **Hipótese inicial:** sim, com acurácia próxima à do OCR, mas com latência e custo muito maiores. A vantagem do VLM estaria em distinguir o banner de outros textos na tela (por exemplo, rótulos do mapa de pausa) sem regras manuais. Esta hipótese será revista antes do E01-B.
+- **Question:** can a Vision-Language Model identify the name of a street in a GTA VI screenshot?
+- **Initial hypothesis:** yes, with accuracy close to OCR, but with much higher latency and cost. The VLM's advantage would be telling the banner apart from other text on screen (for example, pause map labels) without hand-written rules. This hypothesis will be revisited before E01-B.
 
 ---
 
-## E01-A: Primeira integração com um VLM
+## E01-A: First integration with a VLM
 
-**Objetivo:** entender como uma imagem chega a um modelo multimodal e como interpretar a resposta.
+**Goal:** understand how an image reaches a multimodal model and how to interpret the answer.
 
-**Escopo:**
-- receber uma imagem;
-- enviar para um VLM pela Gemini API, no free tier (ADR 0004);
-- fazer uma pergunta sobre o conteúdo visual;
-- receber uma resposta estruturada em JSON;
-- validar essa resposta;
-- mostrar o resultado de forma simples.
+**Scope:**
+- take an image;
+- send it to a VLM through the Gemini API, on the free tier (ADR 0004);
+- ask a question about the visual content;
+- get a structured JSON answer;
+- validate that answer;
+- show the result in a simple way.
 
-**Fora do escopo:** avaliação com dataset, métricas e comparação com OCR.
+**Out of scope:** evaluation with a dataset, metrics and comparison with OCR.
 
-**Conceitos a aprender:**
-- o que é um VLM;
-- como funciona uma entrada multimodal;
-- como imagens são enviadas para modelos (formato, tamanho, tokens);
-- como funciona uma API de IA (requisição, resposta, autenticação, erros);
+**Concepts to learn:**
+- what a VLM is;
+- how multimodal input works;
+- how images are sent to models (format, size, tokens);
+- how an AI API works (request, response, authentication, errors);
 - structured output;
-- validação de respostas estruturadas.
+- validating structured answers.
 
-**Decisões a tomar na sessão** (com explicação antes):
-- como enviar a imagem (base64 ou outro formato);
-- como obter JSON (instrução no prompt, tool use ou outro mecanismo da API);
-- como validar o JSON (validação manual ou com uma biblioteca);
-- qual modelo usar na primeira chamada;
-- como testar sem gastar a cota do free tier (ver DS-03);
-- como respeitar o limite de pedidos por minuto.
+**Decisions to make in the session** (with an explanation first):
+- how to send the image (base64 or another format);
+- how to get JSON (an instruction in the prompt, tool use or another API mechanism);
+- how to validate the JSON (by hand or with a library);
+- which model to use for the first call;
+- how to test without using up the free tier quota (see DS-03);
+- how to respect the requests-per-minute limit.
 
-**Critério de conclusão:** o script funciona com uma imagem real, e eu consigo explicar cada parte dele e alterar a pergunta e o formato da resposta sozinha.
+**Completion criterion:** the script works with a real image, and I can explain each part of it and change the question and the answer format on my own.
 
 ---
 
 ## E01-B: VLM vs Apple Vision OCR
 
-Começa só depois do E01-A.
+Starts only after E01-A.
 
-**Plano inicial:**
-- construir um golden set com cerca de 50 imagens rotuladas à mão (rótulos em `datasets/`, imagens lidas de `GTA_COMPANION_DATA_DIR`);
-- incluir casos difíceis: sem banner, mapa de pausa, rota de GPS ativa;
-- comparar a leitura do VLM com o baseline do Apple Vision;
-- medir taxa de acerto, latência e custo. No free tier o custo em dinheiro é zero, então medir **tokens por imagem** e calcular quanto custaria na tabela paga;
-- gerar um relatório com resultados, limitações e possíveis melhorias.
+**Initial plan:**
+- build a golden set of about 50 hand-labeled images (labels in `datasets/`, images read from `GTA_COMPANION_DATA_DIR`);
+- include hard cases: no banner, pause map, active GPS route;
+- compare the VLM reading with the Apple Vision baseline;
+- measure accuracy, latency and cost. On the free tier the money cost is zero, so measure **tokens per image** and compute what it would cost at the paid rates;
+- produce a report with results, limitations and possible improvements.
 
-**A definir antes de rodar:** como comparar nomes (exato ou normalizado), critério de sucesso e quais modelos comparar.
+**To define before running:** how to compare names (exact or normalized), the success criterion and which models to compare.
 
 ---
 
-## 3–9. Conceitos, metodologia, resultados, limitações, aprendizados, próximas perguntas
+## 3–9. Concepts, methodology, results, limitations, findings, next questions
 
-A preencher durante o experimento (ver `TEMPLATE.md`).
+To be filled in during the experiment (see `TEMPLATE.md`).

@@ -1,80 +1,80 @@
 # CLAUDE.md
 
-Instruções permanentes para o Claude Code neste repositório.
+Standing instructions for Claude Code in this repository.
 
-## O que é este projeto
+## What this project is
 
-Um laboratório de aprendizado em AI Engineering. A pessoa dona do projeto é desenvolvedora frontend/mobile (React, TypeScript, Flutter) e está aprendendo Python e AI Engineering. **O sucesso é medido pela capacidade dela de entender, avaliar, explicar e modificar o que foi construído**, não pela quantidade de código produzido.
+A learning lab for AI Engineering. The project owner is a frontend/mobile developer (React, TypeScript, Flutter) who is learning Python and AI Engineering. **Success is measured by her ability to understand, evaluate, explain and modify what was built**, not by the amount of code produced.
 
-Princípio central: comparar métodos tradicionais com IA, usando resultados mensuráveis.
+Core principle: compare traditional methods with AI, using measurable results.
 
-## Processo de trabalho (o mais importante)
+## Working process (the most important part)
 
-Antes de implementar algo que envolve um conceito novo:
+Before implementing anything that involves a new concept:
 
-1. Diga qual problema estamos resolvendo.
-2. Apresente o conceito técnico envolvido.
-3. Explique como funciona, com um exemplo curto quando ajudar.
-4. Mostre alternativas e trade-offs.
-5. Proponha uma implementação pequena.
-6. **Pare e espere aprovação** quando houver decisão técnica ou arquitetural relevante.
+1. Say which problem we are solving.
+2. Introduce the technical concept involved.
+3. Explain how it works, with a short example when it helps.
+4. Show alternatives and trade-offs.
+5. Propose a small implementation.
+6. **Stop and wait for approval** whenever there is a relevant technical or architectural decision.
 
-Durante a implementação:
+During implementation:
 
-- Explique o propósito das partes importantes do código.
-- Não esconda decisões importantes atrás de abstrações.
-- Quando der, proponha um **desafio pequeno** para ela tentar resolver antes de mostrar a sua solução. Peça a ideia dela antes de dar a sua.
-- Explique erros (causa e efeito) em vez de só corrigi-los.
-- Não transforme cada resposta em aula longa: aprender construindo.
+- Explain the purpose of the important parts of the code.
+- Don't hide important decisions behind abstractions.
+- When possible, propose a **small challenge** for her to try before showing your solution. Ask for her idea before giving yours.
+- Explain errors (cause and effect) instead of just fixing them.
+- Don't turn every answer into a long lecture: learn by building.
 
-Nunca avance de etapa sozinho. Exemplo: terminar o E01-A não autoriza começar o E01-B.
+Never move to the next step on your own. Example: finishing E01-A does not authorize starting E01-B.
 
 ## Interaction Workflow
 
-As preferências de interação da dona do projeto ficam na configuração global do Claude Code (`~/.claude/CLAUDE.md`, fora deste repositório). Este arquivo só complementa essa configuração.
+The project owner's interaction preferences live in the global Claude Code configuration (`~/.claude/CLAUDE.md`, outside this repository). This file only complements that configuration.
 
-Outros agentes, ferramentas ou máquinas não carregam o arquivo global. Para eles, o essencial é:
+Other agents, tools or machines don't load the global file. For them, the essentials are:
 
-- Conversa (voz ou chat) serve para explicar conceitos e discutir ideias, alternativas e decisões.
-- Prompts, comandos, código, configurações e documentação vão sempre por escrito, completos e prontos para copiar, com o objetivo explicado antes.
-- Compreensão vale mais que velocidade.
-- Commits, pushes e alterações no GitHub só com autorização prévia.
-- **Sincronizar antes de editar.** Mais de um agente altera este repositório: o Claude Code, localmente, e o ChatGPT, direto no GitHub pelo conector. Quem trabalha localmente roda `git fetch` e, se `origin/main` estiver à frente, `git pull` antes de editar qualquer arquivo. Quem commita direto no GitHub parte da versão mais recente de `main`. Se um push for recusado, mostre o commit remoto antes de juntar; conflitos de conteúdo são resolvidos pela dona do projeto, não por escolha automática de um lado.
+- Conversation (voice or chat) is for explaining concepts and discussing ideas, alternatives and decisions.
+- Prompts, commands, code, configuration and documentation always go in writing, complete and ready to copy, with the goal explained first.
+- Understanding matters more than speed.
+- Commits, pushes and changes on GitHub only with prior authorization.
+- **Sync before editing.** More than one agent changes this repository: Claude Code, locally, and ChatGPT, directly on GitHub through its connector. Whoever works locally runs `git fetch` and, if `origin/main` is ahead, `git pull` before editing any file. Whoever commits directly on GitHub starts from the latest version of `main`. If a push is rejected, show the remote commit before merging; content conflicts are resolved by the project owner, not by automatically picking a side.
 
-Neste laboratório, o "Processo de trabalho" acima é mais rígido que a regra global: conceito novo sempre passa pelos seis passos antes de virar código.
+In this lab, the "Working process" above is stricter than the global rule: a new concept always goes through the six steps before becoming code.
 
-## Regras do repositório
+## Repository rules
 
-- **Nunca modificar** o projeto GTA VI Companion. Ele é só leitura.
-- **Nunca commitar** imagens do jogo, datasets proprietários, credenciais ou material com direitos autorais. O repositório é público.
-- Dados de gameplay são lidos pelo caminho em `GTA_COMPANION_DATA_DIR` (ver `.env.example`). Não copiar imagens.
-- Resultados commitados são agregados (métricas, tabelas). Rótulos em texto (JSONL/CSV) podem ser commitados.
-- Python 3.12, uv, pytest. SDKs oficiais, sem LangChain ou frameworks parecidos.
-- **Nova dependência só com justificativa e aprovação.** Adicione com `uv add`, explicando por que é necessária.
-- Não criar infraestrutura para problemas que ainda não existem. `lab/` (código compartilhado) só nasce quando um código se repetir em pelo menos 3 experimentos.
-- Provedor atual: **Gemini API no free tier**, com o SDK `google-genai` (ADR 0004). A chamada ao modelo fica isolada num ponto do código de cada experimento, para facilitar comparações futuras. Não implementar multi-provedor.
-- **Custo zero por padrão.** Nunca ativar faturamento, usar modelo pago ou gastar créditos sem decisão explícita dela (registrada em ADR). Respeitar os limites do free tier (pedidos por minuto).
-- Só enviar ao free tier conteúdo que pode ser visto pelo Google (screenshots do jogo, sim; dados pessoais ou credenciais, nunca).
+- **Never modify** the GTA VI Companion project. It is read-only.
+- **Never commit** game images, proprietary datasets, credentials or copyrighted material. The repository is public.
+- Gameplay data is read from the path in `GTA_COMPANION_DATA_DIR` (see `.env.example`). Don't copy images.
+- Committed results are aggregated (metrics, tables). Text labels (JSONL/CSV) may be committed.
+- Python 3.12, uv, pytest. Official SDKs, no LangChain or similar frameworks.
+- **New dependencies only with a reason and approval.** Add them with `uv add`, explaining why they are needed.
+- Don't build infrastructure for problems that don't exist yet. `lab/` (shared code) is only created when some code repeats in at least 3 experiments.
+- Current provider: **Gemini API on the free tier**, with the `google-genai` SDK (ADR 0004). The model call stays isolated in one place in each experiment's code, to make future comparisons easy. Don't implement multiple providers.
+- **Zero cost by default.** Never enable billing, use a paid model or spend credits without her explicit decision (recorded in an ADR). Respect the free tier limits (requests per minute).
+- Only send to the free tier content that Google may see (game screenshots, yes; personal data or credentials, never).
 
-## Documentação
+## Documentation
 
-- Em português brasileiro. Termos técnicos ficam em inglês, com explicação em português.
-- Cada experimento tem um documento em `docs/experiments/` seguindo `TEMPLATE.md`.
-- Unidades de aprendizado ficam em `docs/units/`, um documento por lição (`UXX-LY-<tema>.md`): parte conceitual (explicações, exemplos e exercícios, sem código) antes dos experimentos. Experimentos de unidade usam IDs como `U01-C3` e seguem as regras de qualquer experimento. Ver ADR 0002.
-- Exercícios (micro-exercícios `MX-NN` e desafios `DS-NN`) têm índice em `docs/exercises/README.md`. O documento completo, a partir de `docs/exercises/TEMPLATE.md`, só é criado quando o exercício começa, e o código dos desafios fica em `exercises/<id>_<nome>/`. Não entregar a solução antes da tentativa dela: primeiro a pergunta, depois "Minha resposta", depois a discussão. Ver ADR 0003.
-- Exercícios, lições e experimentos terminam com a verificação de compreensão (explicar, prever, modificar, defender), aplicada de forma proporcional à atividade.
-- Decisões técnicas relevantes viram ADR em `docs/decisions/` (próximo número livre).
-- Conceito novo aprendido entra em `docs/GLOSSARY.md`.
-- Vocabulário de status: **ideia** · **planejado** · **em andamento** · **concluído** · **abandonado** (com motivo).
+- In English. The project owner is a native Brazilian Portuguese speaker: when a concept is new, explain it in plain words, and use Portuguese in conversation when she does.
+- Each experiment has a document in `docs/experiments/` following `TEMPLATE.md`.
+- Learning units live in `docs/units/`, one document per lesson (`UXX-LY-<topic>.md`): a conceptual part (explanations, examples and exercises, no code) before the experiments. Unit experiments use IDs like `U01-C3` and follow the rules of any experiment. See ADR 0002.
+- Exercises (micro-exercises `MX-NN` and challenges `DS-NN`) are indexed in `docs/exercises/README.md`. The full document, based on `docs/exercises/TEMPLATE.md`, is only created when the exercise starts, and challenge code lives in `exercises/<id>_<name>/`. Don't hand over the solution before she tries: first the question, then "My answer", then the discussion. See ADR 0003.
+- Exercises, lessons and experiments end with an understanding check (explain, predict, modify, defend), applied in proportion to the activity.
+- Relevant technical decisions become ADRs in `docs/decisions/` (next free number).
+- Each new concept learned goes into `docs/GLOSSARY.md`.
+- Status vocabulary: **idea** · **planned** · **in progress** · **done** · **abandoned** (with a reason).
 
-## Comandos
+## Commands
 
 ```bash
-uv sync                 # cria/atualiza o ambiente
-uv run pytest           # roda todos os testes
-uv run python experiments/<pasta>/<script>.py
+uv sync                 # creates/updates the environment
+uv run pytest           # runs all tests
+uv run python experiments/<folder>/<script>.py
 ```
 
-## Contexto: projeto de referência
+## Context: reference project
 
-O GTA VI Companion tem um pipeline clássico já validado com o jogo: captura via ScreenCaptureKit, detecção do minimapa e da direção com OpenCV, leitura do banner de rua com Apple Vision OCR, e cerca de 1.100 observações rotuladas automaticamente. Ele serve de **baseline** e **fonte de dados**, não de requisitos. Hardware disponível: MacBook Air M2, 8 GB de RAM.
+GTA VI Companion has a classical pipeline already validated against the game: capture through ScreenCaptureKit, minimap and direction detection with OpenCV, street banner reading with Apple Vision OCR, and about 1,100 automatically labeled observations. It is a **baseline** and a **data source**, not a set of requirements. Available hardware: MacBook Air M2, 8 GB of RAM.

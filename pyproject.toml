@@ -1,18 +1,18 @@
 [project]
 name = "gta-companion-ai-lab"
 version = "0.0.0"
-description = "Laboratório de aprendizado em AI Engineering com problemas de videogame."
+description = "A learning lab for AI Engineering built on video game problems."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"
-# Dependências de runtime entram uma a uma, com justificativa (ver CLAUDE.md).
+# Runtime dependencies are added one at a time, with a reason (see CLAUDE.md).
 dependencies = []
 
 [dependency-groups]
 dev = ["pytest>=8"]
 
 [tool.uv]
-# Não é um pacote publicável: o uv só gerencia o ambiente e as dependências.
+# Not a publishable package: uv only manages the environment and dependencies.
 package = false
 
 [tool.pytest.ini_options]

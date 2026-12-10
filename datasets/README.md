@@ -1,9 +1,9 @@
 # datasets/
 
-Rótulos e manifestos em texto (JSONL ou CSV) usados pelos experimentos.
+Text labels and manifests (JSONL or CSV) used by the experiments.
 
-- **Nunca** coloque imagens aqui. O `.gitignore` bloqueia, mas não confie só nisso.
-- Imagens são referenciadas por caminho **relativo** a `GTA_COMPANION_DATA_DIR`, por exemplo `observations/images/abc123.png`.
-- Cada arquivo de rótulos deve dizer, num README ou num cabeçalho, quem rotulou, quando e com quais regras.
+- **Never** put images here. The `.gitignore` blocks them, but don't rely on that alone.
+- Images are referenced by a path **relative** to `GTA_COMPANION_DATA_DIR`, for example `observations/images/abc123.png`.
+- Each label file must say, in a README or a header, who labeled it, when and with which rules.
 
-Ainda vazio: o primeiro golden set nasce no E01-B.
+Still empty: the first golden set is created in E01-B.

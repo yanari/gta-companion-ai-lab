@@ -1,70 +1,70 @@
-# Arquitetura
+# Architecture
 
-> Atualizado em 2026-12-08. A arquitetura é deliberadamente mínima e cresce só quando um experimento precisar.
+> Updated on 2026-12-08. The architecture is deliberately minimal and grows only when an experiment needs it.
 
-## Visão geral
+## Overview
 
 ```
 gta-companion-ai-lab/
-├── README.md               apresentação e setup
-├── CLAUDE.md               instruções permanentes para o Claude Code
-├── pyproject.toml          projeto Python (uv): versão, dependências, config do pytest
-├── .python-version         fixa o Python 3.12 para o uv
-├── .env.example            variáveis de ambiente necessárias (sem valores reais)
+├── README.md               introduction and setup
+├── CLAUDE.md               standing instructions for Claude Code
+├── pyproject.toml          Python project (uv): version, dependencies, pytest config
+├── .python-version         pins Python 3.12 for uv
+├── .env.example            required environment variables (no real values)
 ├── docs/
 │   ├── VISION.md · ROADMAP.md · ARCHITECTURE.md · GLOSSARY.md
-│   ├── decisions/          ADRs numerados
-│   ├── experiments/        um documento por experimento + TEMPLATE.md
-│   ├── units/              unidades de aprendizado, um documento por lição
-│   └── exercises/          índice de exercícios + TEMPLATE.md; um documento por exercício iniciado
-├── datasets/               rótulos e manifestos em texto; nunca imagens
-├── experiments/            uma pasta por experimento, independente
-├── exercises/              código dos desafios práticos, uma pasta por desafio
-└── tests/                  testes do ambiente e, no futuro, de código compartilhado
+│   ├── decisions/          numbered ADRs
+│   ├── experiments/        one document per experiment + TEMPLATE.md
+│   ├── units/              learning units, one document per lesson
+│   └── exercises/          exercise index + TEMPLATE.md; one document per started exercise
+├── datasets/               text labels and manifests; never images
+├── experiments/            one independent folder per experiment
+├── exercises/              code for the practical challenges, one folder per challenge
+└── tests/                  environment tests and, later, tests for shared code
 ```
 
-## Experimentos são independentes
+## Experiments are independent
 
-Cada experimento vive em `experiments/<id>_<nome>/`, por exemplo `experiments/e01_banner_vlm/`. Uma pasta contém:
+Each experiment lives in `experiments/<id>_<name>/`, for example `experiments/e01_banner_vlm/`. A folder contains:
 
-- os scripts do experimento;
-- os testes dele (`test_*.py`);
-- `results/` com métricas agregadas (JSON ou Markdown).
+- the experiment's scripts;
+- its tests (`test_*.py`);
+- `results/` with aggregated metrics (JSON or Markdown).
 
-Um experimento não importa código de outro. Se um código se repetir em três experimentos, ele vai para `lab/`, um pacote compartilhado que **ainda não existe** e será criado só nesse momento. Copiar e colar duas vezes é mais barato que errar a abstração.
+An experiment never imports code from another. If some code repeats across three experiments, it moves to `lab/`, a shared package that **doesn't exist yet** and will only be created at that point. Copy-pasting twice is cheaper than getting the abstraction wrong.
 
-## Integração com IA
+## AI integration
 
-- Usamos a Gemini API no free tier, com o SDK oficial `google-genai`, adicionado no E01-A ([ADR 0004](decisions/0004-gemini-free-tier-como-primeiro-provedor.md)).
-- O free tier tem limite de pedidos por minuto: scripts que processam várias imagens esperam entre as chamadas.
-- Cada experimento concentra a chamada ao modelo numa função pequena e explícita, por exemplo `ask_vlm(image, question) -> dict`. Assim dá para trocar de modelo ou provedor sem reescrever o resto.
-- Não existe camada multi-provedor. Ela só será criada se um experimento comparar provedores de fato.
+- We use the Gemini API on the free tier, with the official `google-genai` SDK, added in E01-A ([ADR 0004](decisions/0004-gemini-free-tier-as-first-provider.md)).
+- The free tier has a requests-per-minute limit: scripts that process many images wait between calls.
+- Each experiment keeps the model call in one small, explicit function, for example `ask_vlm(image, question) -> dict`. That way the model or provider can change without rewriting the rest.
+- There is no multi-provider layer. It will only be created if an experiment actually compares providers.
 
-## Dados
+## Data
 
 ```
-GTA VI Companion (outro repositório, só leitura)        AI Lab (este repositório)
+GTA VI Companion (another repository, read-only)        AI Lab (this repository)
 <GTA_COMPANION_DATA_DIR>/                               datasets/
-├── observations/observations.jsonl  ──── lido ────▶    ├── <golden-set>.jsonl   (rótulos, commitados)
-├── observations/images/*.png        ──── lido ────▶    └── README.md
-└── ...                                                  experiments/*/results/   (métricas, commitadas)
+├── observations/observations.jsonl  ──── read ────▶    ├── <golden-set>.jsonl   (labels, committed)
+├── observations/images/*.png        ──── read ────▶    └── README.md
+└── ...                                                  experiments/*/results/   (metrics, committed)
 ```
 
-- O caminho dos dados vem da variável `GTA_COMPANION_DATA_DIR`. O código nunca usa um caminho fixo.
-- Imagens nunca são copiadas para cá. Os rótulos referenciam as imagens por caminho **relativo** a `GTA_COMPANION_DATA_DIR`.
-- O `.gitignore` bloqueia imagens em todo o repositório, como proteção extra.
-- O projeto antigo nunca é modificado: nenhum script grava arquivos dentro de `GTA_COMPANION_DATA_DIR`.
+- The data path comes from the `GTA_COMPANION_DATA_DIR` variable. The code never uses a hard-coded path.
+- Images are never copied here. Labels reference images by a path **relative** to `GTA_COMPANION_DATA_DIR`.
+- The `.gitignore` blocks images across the whole repository, as an extra safeguard.
+- The old project is never modified: no script writes files inside `GTA_COMPANION_DATA_DIR`.
 
-## Configuração e segredos
+## Configuration and secrets
 
-- `.env` (fora do git) guarda `GEMINI_API_KEY` e `GTA_COMPANION_DATA_DIR`.
-- `.env.example` (no git) documenta as variáveis sem valores reais.
+- `.env` (outside git) holds `GEMINI_API_KEY` and `GTA_COMPANION_DATA_DIR`.
+- `.env.example` (in git) documents the variables without real values.
 
-## Testes
+## Tests
 
-- `uv run pytest` roda os testes de `tests/`, `experiments/` e `exercises/`.
-- Testes que chamam a API real ou leem os dados de gameplay serão marcados para rodar à parte. Assim o conjunto padrão continua rápido, gratuito e roda sem os dados. A forma de marcar será decidida no E01-A.
+- `uv run pytest` runs the tests in `tests/`, `experiments/` and `exercises/`.
+- Tests that call the real API or read the gameplay data will be marked to run separately. That keeps the default suite fast, free and able to run without the data. How to mark them will be decided in E01-A.
 
-## Fora da arquitetura por enquanto
+## Out of the architecture for now
 
-Banco vetorial, servidor HTTP, UI, Docker, CI e notebooks. Cada um entra só quando um experimento mostrar a necessidade, com um ADR.
+Vector database, HTTP server, UI, Docker, CI and notebooks. Each one comes in only when an experiment shows the need, with an ADR.
