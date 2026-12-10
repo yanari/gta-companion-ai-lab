@@ -1,83 +1,83 @@
 # GTA Companion AI Lab
 
-Um laboratório de aprendizado em **AI Engineering** que usa problemas reais de videogame, começando pelo GTA VI.
+A learning lab for **AI Engineering** built on real video game problems, starting with GTA VI.
 
-A pergunta central do laboratório:
+The lab's central question:
 
-> **Quando a Inteligência Artificial resolve melhor um problema de jogo, e quando um método tradicional (Computer Vision clássica, OCR, regras) resolve melhor?**
+> **When does Artificial Intelligence solve a game problem better, and when does a traditional method (classical Computer Vision, OCR, rules) do better?**
 
-Cada experimento compara as duas abordagens com números: taxa de acerto, latência e custo.
+Every experiment compares both approaches with numbers: accuracy, latency and cost.
 
-> Projeto de fã, não oficial. Sem afiliação com a Rockstar Games ou a Take-Two. Este repositório não contém imagens, mapas nem outros materiais do jogo.
+> Unofficial fan project. Not affiliated with Rockstar Games or Take-Two. This repository contains no images, maps or other game material.
 
-## O que este projeto é (e o que não é)
+## What this project is (and isn't)
 
-| É | Não é |
+| It is | It isn't |
 |---|---|
-| Um laboratório com experimentos pequenos e mensuráveis | Um produto ou assistente para jogadores |
-| Um registro do que foi aprendido, incluindo resultados negativos | Uma coleção de demos de IA |
-| Um portfólio técnico em AI Engineering | Um framework reutilizável |
+| A lab with small, measurable experiments | A product or assistant for players |
+| A record of what was learned, negative results included | A collection of AI demos |
+| A technical portfolio in AI Engineering | A reusable framework |
 
-## Experimentos
+## Experiments
 
-| ID | Pergunta | Status |
+| ID | Question | Status |
 |---|---|---|
-| E01-A | Como uma imagem chega a um VLM e como validar a resposta em JSON? | planejado |
-| E01-B | Um VLM lê o nome da rua melhor que o Apple Vision OCR? | planejado |
-| E02 | Um VLM distingue minimapa de mapa de pausa e estima a direção da câmera? | ideia |
-| E03 | Dá para reconhecer rua ou região por similaridade entre screenshots? | ideia |
+| E01-A | How does an image reach a VLM, and how do you validate the JSON response? | planned |
+| E01-B | Does a VLM read the street name better than Apple Vision OCR? | planned |
+| E02 | Can a VLM tell the minimap from the pause map and estimate the camera direction? | idea |
+| E03 | Can a street or region be recognized by similarity between screenshots? | idea |
 
-Os detalhes ficam em [docs/ROADMAP.md](docs/ROADMAP.md) e [docs/experiments/](docs/experiments/).
+Details are in [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/experiments/](docs/experiments/).
 
-## Unidades de aprendizado
+## Learning units
 
-Uma unidade estuda um tema com uma parte conceitual (explicações, exemplos e exercícios) antes dos experimentos.
+A unit studies a topic through a conceptual part (explanations, examples and exercises) before the experiments.
 
-| ID | Unidade | Status |
+| ID | Unit | Status |
 |---|---|---|
-| U01 | Contexto e Memória em Sistemas de IA: [Lição 1](docs/units/U01-L1-contexto.md) (Context Engineering) e Lição 2 (Memory Engineering) | planejado |
-| U02 | Integrações e ferramentas; Tool Calling e Single Agent; Multi-Agent Systems | ideia |
+| U01 | Context and Memory in AI Systems: [Lesson 1](docs/units/U01-L1-context.md) (Context Engineering) and Lesson 2 (Memory Engineering) | planned |
+| U02 | Integrations and tools; Tool Calling and Single Agent; Multi-Agent Systems | idea |
 
-Ordem de execução: E01-A → U01-L1 → E01-B → U01-L2 → E02/E03 → U02.
+Execution order: E01-A → U01-L1 → E01-B → U01-L2 → E02/E03 → U02.
 
-## Exercícios
+## Exercises
 
-Micro-exercícios (10–30 min) e desafios práticos (30–90 min) nascidos de dificuldades reais do desenvolvimento do Lab: ambiente Python, git, HTTP, validação, testes e métricas. Índice em [docs/exercises/](docs/exercises/README.md).
+Micro-exercises (10–30 min) and practical challenges (30–90 min) born from real difficulties while building the Lab: Python environment, git, HTTP, validation, tests and metrics. Index in [docs/exercises/](docs/exercises/README.md).
 
-## Documentação
+## Documentation
 
-- [docs/VISION.md](docs/VISION.md): visão, objetivos e princípios
-- [docs/ROADMAP.md](docs/ROADMAP.md): trilha de aprendizado e experimentos
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): organização do código e dos dados
-- [docs/GLOSSARY.md](docs/GLOSSARY.md): glossário dos conceitos aprendidos
-- [docs/decisions/](docs/decisions/): decisões técnicas (ADRs)
-- [docs/experiments/](docs/experiments/): um documento por experimento
-- [docs/units/](docs/units/): unidades de aprendizado, um documento por lição
-- [docs/exercises/](docs/exercises/README.md): micro-exercícios e desafios práticos
+- [docs/VISION.md](docs/VISION.md): vision, goals and principles
+- [docs/ROADMAP.md](docs/ROADMAP.md): learning path and experiments
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how code and data are organized
+- [docs/GLOSSARY.md](docs/GLOSSARY.md): glossary of the concepts learned
+- [docs/decisions/](docs/decisions/): technical decisions (ADRs)
+- [docs/experiments/](docs/experiments/): one document per experiment
+- [docs/units/](docs/units/): learning units, one document per lesson
+- [docs/exercises/](docs/exercises/README.md): micro-exercises and practical challenges
 
-## Preparar o ambiente
+## Setting up the environment
 
-Requisitos: macOS ou Linux, [uv](https://docs.astral.sh/uv/) instalado.
+Requirements: macOS or Linux, with [uv](https://docs.astral.sh/uv/) installed.
 
 ```bash
-# 1. Instalar o uv (uma vez por máquina)
+# 1. Install uv (once per machine)
 brew install uv
 
-# 2. Criar o ambiente: o uv baixa o Python 3.12 se faltar e instala as dependências
+# 2. Create the environment: uv downloads Python 3.12 if missing and installs the dependencies
 uv sync
 
-# 3. Configurar as variáveis de ambiente
+# 3. Set the environment variables
 cp .env.example .env
-# edite o .env: chave da API e caminho para os dados
+# edit .env: API key and path to the data
 
-# 4. Conferir se tudo funciona
+# 4. Check that everything works
 uv run pytest
 ```
 
-## Dados
+## Data
 
-Os dados de gameplay (screenshots e observações) **não ficam neste repositório**. Eles pertencem ao projeto GTA VI Companion e são lidos, sem cópia, pelo caminho definido em `GTA_COMPANION_DATA_DIR`. Aqui ficam apenas código, documentação, rótulos em texto e resultados agregados (métricas). Veja [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#dados).
+Gameplay data (screenshots and observations) **is not in this repository**. It belongs to the GTA VI Companion project and is read, never copied, from the path set in `GTA_COMPANION_DATA_DIR`. This repository holds only code, documentation, text labels and aggregated results (metrics). See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#data).
 
-## Licença
+## License
 
-[MIT](LICENSE) para o código e a documentação deste repositório. A licença não cobre nenhum material da Rockstar Games, e nenhum está incluído aqui.
+[MIT](LICENSE) for the code and documentation in this repository. The license covers no Rockstar Games material, and none is included here.

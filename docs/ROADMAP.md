@@ -1,101 +1,101 @@
-# Roadmap: trilha de aprendizado
+# Roadmap: learning path
 
-> Atualizado em 2026-12-10. Status: **ideia** · **planejado** · **em andamento** · **concluído** · **abandonado**.
+> Updated on 2026-12-10. Status: **idea** · **planned** · **in progress** · **done** · **abandoned**.
 
-## Trilha
+## Path
 
-Cada etapa usa o que a anterior ensinou. A ordem pode mudar se um experimento mostrar outra necessidade.
+Each step uses what the previous one taught. The order may change if an experiment shows a different need.
 
-| # | Etapa | O que aprender | Experimentos |
+| # | Step | What to learn | Experiments |
 |---|---|---|---|
-| 1 | Fundamentos | Python moderno, uv, pytest, chamada de API, structured output | E01-A |
-| 2 | Contexto | como o contexto chega ao modelo, tokens, context window, context engineering | U01-L1 |
-| 3 | Avaliação | golden set, baseline, métricas (acurácia, latência, custo) | E01-B |
-| 4 | Memória e recuperação | contexto vs memória, summarization, embeddings, RAG, memória persistente, como alternativas investigadas | U01-L2 |
-| 5 | Visão | VLM vs Computer Vision clássica, modelo local vs API | E01-B, E02 |
-| 6 | Embeddings de imagem e Vector Search | image embeddings, similaridade, nearest neighbor, data leakage | E03 |
-| 7 | Integrações e ferramentas | tools/functions, conectores, plugins, autenticação e permissões | U02-L1 (U02-C1) |
-| 8 | Tool Calling e Single Agent | modelo escolhendo e chamando funções; o loop de um agente | U02-L2 |
-| 9 | Multi-Agent Systems | quando dividir o trabalho entre agentes se justifica | U02-L3 |
+| 1 | Fundamentals | modern Python, uv, pytest, API calls, structured output | E01-A |
+| 2 | Context | how context reaches the model, tokens, context window, context engineering | U01-L1 |
+| 3 | Evaluation | golden set, baseline, metrics (accuracy, latency, cost) | E01-B |
+| 4 | Memory and retrieval | context vs memory, summarization, embeddings, RAG, persistent memory, as alternatives under investigation | U01-L2 |
+| 5 | Vision | VLM vs classical Computer Vision, local model vs API | E01-B, E02 |
+| 6 | Image embeddings and Vector Search | image embeddings, similarity, nearest neighbor, data leakage | E03 |
+| 7 | Integrations and tools | tools/functions, connectors, plugins, authentication and permissions | U02-L1 (U02-C1) |
+| 8 | Tool Calling and Single Agent | a model choosing and calling functions; the loop of an agent | U02-L2 |
+| 9 | Multi-Agent Systems | when splitting work between agents is justified | U02-L3 |
 
-Ordem de execução: **E01-A → U01-L1 → E01-B → U01-L2 → E02/E03 → U02.** A U01 foi intercalada pelo [ADR 0002](decisions/0002-unidades-de-aprendizado.md); a U02 substitui as antigas etapas 7 e 8 pelo [ADR 0003](decisions/0003-exercicios-e-verificacao-de-compreensao.md), com a lição de integrações (commit 4cc49b7) como primeira lição.
+Execution order: **E01-A → U01-L1 → E01-B → U01-L2 → E02/E03 → U02.** U01 was interleaved by [ADR 0002](decisions/0002-learning-units.md); U02 replaces the old steps 7 and 8 by [ADR 0003](decisions/0003-exercises-and-understanding-checks.md), with the integrations lesson (commit 4cc49b7) as its first lesson.
 
-**Pré-requisitos curtos:** MX-01 e MX-04 (~45 min) antes do E01-A. Os demais exercícios não bloqueiam experimentos (ver [Exercícios](#exercícios)).
+**Short prerequisites:** MX-01 and MX-04 (~45 min) before E01-A. The other exercises don't block experiments (see [Exercises](#exercises)).
 
-**Fora do escopo por enquanto:** treinamento e fine-tuning de modelos (o hardware não comporta) e frameworks de abstração como LangChain.
+**Out of scope for now:** model training and fine-tuning (the hardware can't handle it) and abstraction frameworks such as LangChain.
 
-## Unidades de aprendizado
+## Learning units
 
-Uma unidade tem uma parte conceitual (explicações, exemplos e exercícios, sem código) antes dos experimentos. Formato definido no [ADR 0002](decisions/0002-unidades-de-aprendizado.md).
+A unit has a conceptual part (explanations, examples and exercises, no code) before the experiments. Format defined in [ADR 0002](decisions/0002-learning-units.md).
 
-### U01: Contexto e Memória em Sistemas de IA (planejado)
+### U01: Context and Memory in AI Systems (planned)
 
-- **Objetivo:** entender como contexto e memória funcionam em assistentes e agentes, o que resolvem, quanto custam e onde falham.
-- **Corpus:** documentação do próprio Lab, mais texto sintético quando faltar volume. Sem dados de outros projetos.
-- **Lição 1, Context Engineering** (planejado, depois do E01-A): [units/U01-L1-contexto.md](units/U01-L1-contexto.md)
-- **Lição 2, Memory Engineering** (ideia, depois do E01-B): investigar quando summarization, memória persistente, embeddings e RAG resolvem um problema real e quando não são necessários. Documento criado só ao começar a lição.
+- **Goal:** understand how context and memory work in assistants and agents, what they solve, what they cost and where they fail.
+- **Corpus:** the Lab's own documentation, plus synthetic text when more volume is needed. No data from other projects.
+- **Lesson 1, Context Engineering** (planned, after E01-A): [units/U01-L1-context.md](units/U01-L1-context.md)
+- **Lesson 2, Memory Engineering** (idea, after E01-B): investigate when summarization, persistent memory, embeddings and RAG solve a real problem and when they aren't needed. Document created only when the lesson starts.
 
-### U02: Integrações, ferramentas e agentes (ideia)
+### U02: Integrations, tools and agents (idea)
 
-- **Objetivo:** entender como aplicações de IA acessam serviços externos, quando um modelo deve agir (chamar ferramentas, decidir passos) e quando vários agentes se justificam no lugar de um só.
-- **Pré-requisitos:** chamada de API (E01-A), avaliação (E01-B), contexto (U01-L1) e memória e contexto compartilhado (U01-L2). A L1 pode começar depois do E03.
-- **Lição 1, Integrações e ferramentas** (planejado, depois do E03): distinguir conceitos que parecem iguais, mas ocupam camadas diferentes.
-  - **Conteúdo:** tools/functions (operações que o modelo pode solicitar), connectors (integrações/adaptadores que dão acesso a serviços e dados), plugins (pacotes de integração ou workflows; o significado varia conforme a plataforma) e a relação entre essas peças. Separar também a decisão do modelo, a execução pela aplicação e as permissões/autorização do serviço externo.
-  - **Exercício prático U02-C1:** usar o conector do GitHub como estudo de caso para consultar um repositório, identificar quais ações são leitura ou escrita e mapear o caminho entre pedido do usuário, ferramenta disponível, conector, API do GitHub e resultado. Comparar com uma tool/function implementada diretamente pela aplicação e com um plugin que empacota um workflow.
-  - **Pergunta central:** o que exatamente o modelo invoca, quem executa a ação e onde ficam autenticação, autorização e limites de acesso?
-  - **Escopo:** exercício conceitual e de observação primeiro; não criar integração própria nem conceder permissões adicionais sem necessidade.
-- **Lição 2, Tool Calling e Single Agent** (ideia): tool calling, o loop de um agente, quando código convencional resolve melhor.
-- **Lição 3, Multi-Agent Systems** (ideia): single-agent vs multi-agent; padrões de arquitetura; orquestração, delegação e handoffs; comunicação e compartilhamento de contexto; agentes especializados vs generalistas; coordenação, conflitos e falhas; custo, latência e avaliação; quando a arquitetura multi-agent se justifica.
-  - **Conteúdo conceitual garantido; implementação condicional** a uma justificativa experimental.
-  - **Estudo de caso:** o fluxo ChatGPT (tutora) + Claude Code (implementação). Ele **não** é tratado de saída como arquitetura multi-agent: a pergunta é onde ele se encaixa entre colaboração entre ferramentas, agentes individuais e sistemas multi-agent.
-  - **Experimento candidato:** o mesmo problema (revisar um diff do Lab contra as regras do `CLAUDE.md`, com violações plantadas) resolvido por um agente único e por um orquestrador com revisores especialistas. Métricas: violações encontradas, falsos alarmes, tokens, latência e custo.
-- Documentos criados só ao começar cada lição.
+- **Goal:** understand how AI applications reach external services, when a model should act (call tools, decide steps) and when several agents are justified instead of one.
+- **Prerequisites:** API calls (E01-A), evaluation (E01-B), context (U01-L1) and memory and shared context (U01-L2). L1 can start after E03.
+- **Lesson 1, Integrations and tools** (planned, after E03): tell apart concepts that look the same but sit in different layers.
+  - **Content:** tools/functions (operations the model can request), connectors (integrations/adapters that give access to services and data), plugins (integration packages or workflows; the meaning varies by platform) and how these pieces relate. Also separate the model's decision, the execution by the application and the external service's permissions/authorization.
+  - **Practical exercise U02-C1:** use the GitHub connector as a case study to query a repository, identify which actions are reads or writes and map the path between the user's request, the available tool, the connector, the GitHub API and the result. Compare with a tool/function implemented directly by the application and with a plugin that packages a workflow.
+  - **Central question:** what exactly does the model invoke, who executes the action and where do authentication, authorization and access limits live?
+  - **Scope:** a conceptual and observation exercise first; don't build an integration of our own or grant extra permissions without need.
+- **Lesson 2, Tool Calling and Single Agent** (idea): tool calling, the loop of an agent, when conventional code does better.
+- **Lesson 3, Multi-Agent Systems** (idea): single-agent vs multi-agent; architecture patterns; orchestration, delegation and handoffs; communication and context sharing; specialized vs generalist agents; coordination, conflicts and failures; cost, latency and evaluation; when a multi-agent architecture is justified.
+  - **Conceptual content guaranteed; implementation conditional** on an experimental justification.
+  - **Case study:** the ChatGPT (tutor) + Claude Code (implementation) workflow. It is **not** treated upfront as a multi-agent architecture: the question is where it fits among collaboration between tools, individual agents and multi-agent systems.
+  - **Candidate experiment:** the same problem (reviewing a Lab diff against the `CLAUDE.md` rules, with planted violations) solved by a single agent and by an orchestrator with specialist reviewers. Metrics: violations found, false alarms, tokens, latency and cost.
+- Documents created only when each lesson starts.
 
-## Exercícios
+## Exercises
 
-Micro-exercícios (`MX`, 10–30 min) e desafios práticos (`DS`, 30–90 min) derivados de dificuldades reais do Lab. Fichas e regras em [exercises/README.md](exercises/README.md).
+Micro-exercises (`MX`, 10–30 min) and practical challenges (`DS`, 30–90 min) derived from real Lab difficulties. Cards and rules in [exercises/README.md](exercises/README.md).
 
-| Momento | Exercícios |
+| When | Exercises |
 |---|---|
-| Pré-requisito do E01-A | MX-01, MX-04 |
-| Durante o E01-A | DS-01, DS-02, DS-03 |
-| Depois do E01-A | MX-05 |
-| Antes do E01-B | MX-06, DS-04, DS-05 (este pode ser absorvido pelo E01-B) |
-| Depois da U01-L2, antes do E02 | MX-07 |
-| Depois da U01-L1 (trilha de avaliação) | DS-06 |
-| Trilha independente | MX-02, MX-03 |
+| Prerequisite for E01-A | MX-01, MX-04 |
+| During E01-A | DS-01, DS-02, DS-03 |
+| After E01-A | MX-05 |
+| Before E01-B | MX-06, DS-04, DS-05 (the latter may be absorbed by E01-B) |
+| After U01-L2, before E02 | MX-07 |
+| After U01-L1 (evaluation track) | DS-06 |
+| Independent track | MX-02, MX-03 |
 
-## Experimentos
+## Experiments
 
-### E01-A: Primeira integração com um VLM (planejado)
+### E01-A: First integration with a VLM (planned)
 
-- **Pergunta:** como uma imagem chega a um modelo multimodal, e como interpretar e validar a resposta?
-- **O que construir:** um script que recebe uma imagem, envia para um VLM pela Gemini API (free tier, [ADR 0004](decisions/0004-gemini-free-tier-como-primeiro-provedor.md)), faz uma pergunta e recebe JSON estruturado e validado.
-- **Fora do escopo:** avaliação com dataset.
-- Documento: [experiments/E01-banner-vlm.md](experiments/E01-banner-vlm.md)
+- **Question:** how does an image reach a multimodal model, and how do you interpret and validate the answer?
+- **What to build:** a script that takes an image, sends it to a VLM through the Gemini API (free tier, [ADR 0004](decisions/0004-gemini-free-tier-as-first-provider.md)), asks a question and gets back structured, validated JSON.
+- **Out of scope:** evaluation with a dataset.
+- Document: [experiments/E01-banner-vlm.md](experiments/E01-banner-vlm.md)
 
-### E01-B: VLM vs Apple Vision OCR (planejado, depois do E01-A e da U01-L1)
+### E01-B: VLM vs Apple Vision OCR (planned, after E01-A and U01-L1)
 
-- **Pergunta:** um VLM lê o nome da rua no banner melhor que o OCR tradicional?
-- **O que construir:** golden set com cerca de 50 imagens rotuladas à mão, comparação com o baseline do Apple Vision, relatório com acerto, latência e custo.
-- Documento: [experiments/E01-banner-vlm.md](experiments/E01-banner-vlm.md)
+- **Question:** does a VLM read the street name on the banner better than traditional OCR?
+- **What to build:** a golden set of about 50 hand-labeled images, a comparison with the Apple Vision baseline, a report with accuracy, latency and cost.
+- Document: [experiments/E01-banner-vlm.md](experiments/E01-banner-vlm.md)
 
-### E02: Interpretação visual do estado do jogo (ideia)
+### E02: Visual interpretation of the game state (idea)
 
-- **Pergunta:** um VLM distingue o minimapa do mapa de pausa e estima a direção da câmera?
-- **Hipótese inicial:** o VLM acerta o estado da interface, mas erra o ângulo. Raciocínio espacial fino é um ponto fraco conhecido desses modelos.
-- **Também investigar:** modelo via API vs modelo local pequeno (quantizado, cabendo em 8 GB).
-- **Baseline:** detector OpenCV do GTA VI Companion (direção da câmera detectada em 95,7 % dos frames).
+- **Question:** can a VLM tell the minimap from the pause map and estimate the camera direction?
+- **Initial hypothesis:** the VLM gets the interface state right but the angle wrong. Fine spatial reasoning is a known weak spot of these models.
+- **Also investigate:** a model via API vs a small local model (quantized, fitting in 8 GB).
+- **Baseline:** the GTA VI Companion OpenCV detector (camera direction detected in 95.7% of frames).
 
-### E03: Reconhecimento de localização por similaridade (ideia)
+### E03: Location recognition by similarity (idea)
 
-- **Pergunta:** dá para reconhecer uma rua ou região pela similaridade entre screenshots?
-- **Conceitos:** image embeddings, CLIP/SigLIP, similaridade de cosseno, nearest neighbor, vector search, data leakage.
-- **Cuidado central:** frames consecutivos são quase idênticos. Se o teste tiver frames da mesma sessão que o treino, a acurácia sai inflada. A separação precisa ser por sessão ou por trecho.
-- **Começo:** busca com numpy; banco vetorial só se o numpy não bastar.
+- **Question:** can a street or region be recognized by the similarity between screenshots?
+- **Concepts:** image embeddings, CLIP/SigLIP, cosine similarity, nearest neighbor, vector search, data leakage.
+- **Core caution:** consecutive frames are almost identical. If the test set has frames from the same session as the training set, accuracy comes out inflated. The split must be by session or by stretch of road.
+- **Starting point:** search with numpy; a vector database only if numpy isn't enough.
 
-## Ideias para depois (não priorizadas)
+## Ideas for later (not prioritized)
 
-- **Cascata:** a CV clássica responde primeiro e o VLM só é chamado quando a confiança é baixa. Estuda a troca entre custo e precisão.
-- **Harness de avaliação compartilhado:** extrair para `lab/` quando três experimentos repetirem o mesmo código de avaliação.
-- **RAG sobre dados do jogo:** exige um corpus com fontes legítimas. As 12 descobertas do projeto antigo são poucas para a busca ser um problema interessante. A U01-L2 estuda RAG antes, com a documentação do Lab como corpus.
+- **Cascade:** classical CV answers first and the VLM is only called when confidence is low. Studies the trade-off between cost and accuracy.
+- **Shared evaluation harness:** extract it into `lab/` when three experiments repeat the same evaluation code.
+- **RAG over game data:** requires a corpus from legitimate sources. The 12 findings from the old project are too few for search to be an interesting problem. U01-L2 studies RAG first, with the Lab's documentation as the corpus.

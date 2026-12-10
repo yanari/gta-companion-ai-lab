@@ -1,140 +1,139 @@
-# Exercícios
+# Exercises
 
-Aprendizados menores que nascem de dificuldades reais do desenvolvimento do Lab ou de necessidades dos experimentos. Regras e formato no [ADR 0003](../decisions/0003-exercicios-e-verificacao-de-compreensao.md).
+Smaller learnings that come from real difficulties while building the Lab or from what the experiments need. Rules and format in [ADR 0003](../decisions/0003-exercises-and-understanding-checks.md).
 
-- **Micro-exercício (`MX`)**: 10–30 min, "eu entendo isto?".
-- **Desafio prático (`DS`)**: 30–90 min, resultado verificável. Código em `exercises/<id>_<nome>/`.
+- **Micro-exercise (`MX`)**: 10–30 min, "do I understand this?".
+- **Practical challenge (`DS`)**: 30–90 min, verifiable result. Code in `exercises/<id>_<name>/`.
 
-O documento completo de cada exercício é criado a partir do [TEMPLATE.md](TEMPLATE.md) **só quando o exercício começa**. Até lá, vale a ficha resumida abaixo.
+Each exercise's full document is created from [TEMPLATE.md](TEMPLATE.md) **only when the exercise starts**. Until then, the short card below is enough.
 
-**Origem:** **experiência** = dificuldade vivida no Lab · **lacuna** = conhecimento que um experimento vai exigir · **sugestão** = ideia pedagógica nova.
+**Origin:** **experience** = a difficulty faced in the Lab · **gap** = knowledge an experiment will require · **suggestion** = a new teaching idea.
 
-## Índice
+## Index
 
-| ID | Título | Dif. · tempo | Quando | Origem | Status |
+| ID | Title | Diff. · time | When | Origin | Status |
 |---|---|---|---|---|---|
-| [MX-01](MX-01-pyproject-uvlock-venv.md) | `pyproject.toml`, `uv.lock` e `.venv`: quem é quem | fácil · 20 min | **pré-requisito do E01-A** | experiência | em andamento |
-| MX-02 | Onde vive cada mudança: working tree, commit, push e permissões | fácil · 20 min | trilha independente | experiência | planejado |
-| MX-03 | Revisar um diff real antes de aprovar | médio · 25 min | trilha independente | experiência | planejado |
-| MX-04 | Anatomia de uma requisição autenticada | médio · 25 min | **pré-requisito do E01-A** | lacuna | planejado |
-| MX-05 | Ler o próprio código e os próprios erros | médio · 30 min | depois do E01-A | lacuna | planejado |
-| MX-06 | Mesma pergunta, cinco respostas: reprodutibilidade | fácil · 20 min | antes do E01-B | sugestão | planejado |
-| MX-07 | De pergunta vaga a hipótese testável | médio · 30 min | depois da U01-L2, antes do E02 | experiência | planejado |
-| DS-01 | A mesma chamada via `curl` e via SDK | médio · 45 min | durante o E01-A | lacuna | planejado |
-| DS-02 | Validador de resposta estruturada, com testes | médio · 60–90 min | durante o E01-A | lacuna | planejado |
-| DS-03 | Testar sem gastar créditos | difícil · 60 min | durante o E01-A | lacuna | planejado |
-| DS-04 | Normalizar nomes de rua | médio · 45–60 min | antes do E01-B | lacuna | planejado |
-| DS-05 | Métricas a partir de resultados fictícios | médio · 60 min | antes do E01-B | lacuna | planejado |
-| DS-06 | Quando a IA interpreta errado? Ambiguidade e grounding espacial | médio · 60–90 min | depois da U01-L1 | experiência | planejado |
+| [MX-01](MX-01-pyproject-uvlock-venv.md) | `pyproject.toml`, `uv.lock` and `.venv`: who does what | easy · 20 min | **prerequisite for E01-A** | experience | in progress |
+| MX-02 | Where each change lives: working tree, commit, push and permissions | easy · 20 min | independent track | experience | planned |
+| MX-03 | Reviewing a real diff before approving it | medium · 25 min | independent track | experience | planned |
+| MX-04 | Anatomy of an authenticated request | medium · 25 min | **prerequisite for E01-A** | gap | planned |
+| MX-05 | Reading my own code and my own errors | medium · 30 min | after E01-A | gap | planned |
+| MX-06 | Same question, five answers: reproducibility | easy · 20 min | before E01-B | suggestion | planned |
+| MX-07 | From a vague question to a testable hypothesis | medium · 30 min | after U01-L2, before E02 | experience | planned |
+| DS-01 | The same call via `curl` and via the SDK | medium · 45 min | during E01-A | gap | planned |
+| DS-02 | Structured response validator, with tests | medium · 60–90 min | during E01-A | gap | planned |
+| DS-03 | Testing without spending credits | hard · 60 min | during E01-A | gap | planned |
+| DS-04 | Normalizing street names | medium · 45–60 min | before E01-B | gap | planned |
+| DS-05 | Metrics from made-up results | medium · 60 min | before E01-B | gap | planned |
+| DS-06 | When does AI get it wrong? Ambiguity and spatial grounding | medium · 60–90 min | after U01-L1 | experience | planned |
 
-Só **MX-01** e **MX-04** (~45 min) precisam vir antes do E01-A. Os outros não bloqueiam experimentos.
+Only **MX-01** and **MX-04** (~45 min) must come before E01-A. The others don't block experiments.
 
-## Fichas resumidas
+## Short cards
 
-### MX-01: `pyproject.toml`, `uv.lock` e `.venv`: quem é quem
+### MX-01: `pyproject.toml`, `uv.lock` and `.venv`: who does what
 
-- **Motivação:** o projeto não rodava porque o `uv` não estava instalado, e foi preciso entender instalação, sincronização de dependências e execução de testes.
-- **Objetivo:** explicar o papel de cada arquivo, comparando com `package.json`, `package-lock.json` e `node_modules`.
-- **Pergunta antes:** "Se o `uv.lock` não existisse, o que poderia dar diferente na máquina de outra pessoa?"
-- **Tarefa:** prever o que acontece ao apagar `.venv/` e rodar `uv sync`, depois conferir. Explicar com suas palavras as alternativas do ADR 0001 (`pip`, `venv`, Poetry).
-- **Concluído quando:** a previsão foi registrada antes do teste e a diferença entre declarar e travar uma dependência está explicada.
+- **Motivation:** the project wouldn't run because `uv` wasn't installed, and it took understanding installation, dependency syncing and running tests.
+- **Goal:** explain each file's role, comparing with `package.json`, `package-lock.json` and `node_modules`.
+- **Question first:** "If `uv.lock` didn't exist, what could turn out differently on someone else's machine?"
+- **Task:** predict what happens when deleting `.venv/` and running `uv sync`, then check. Explain in your own words the alternatives in ADR 0001 (`pip`, `venv`, Poetry).
+- **Done when:** the prediction was recorded before the test and the difference between declaring and locking a dependency is explained.
 
-### MX-02: Onde vive cada mudança
+### MX-02: Where each change lives
 
-- **Motivação:** dúvidas sobre a relação entre ambiente local e repositório remoto, e sobre como o Claude Code interage com o repositório e com as permissões do GitHub.
-- **Objetivo:** desenhar o caminho de uma alteração: working tree → staging → commit local → push → GitHub. Marcar em que ponto age cada regra de autorização do `CLAUDE.md`.
-- **Pergunta antes:** "O Claude Code fez um commit. Alguém no GitHub já consegue ver essa mudança?"
-- **Tarefa:** acompanhar um commit real do Lab entre o commit e o push, com `git status -sb`. Investigar uma hipótese do histórico: o commit `7e0e03f` tem um nome de autor diferente dos outros. Por que dois commits do mesmo projeto podem ter autores diferentes?
-- **Concluído quando:** o diagrama mostra os quatro estados e as regras de autorização, e a hipótese foi confirmada ou descartada.
+- **Motivation:** questions about how the local environment relates to the remote repository, and how Claude Code interacts with the repository and with GitHub permissions.
+- **Goal:** draw the path of a change: working tree → staging → local commit → push → GitHub. Mark where each authorization rule in `CLAUDE.md` applies.
+- **Question first:** "Claude Code made a commit. Can anyone on GitHub see that change yet?"
+- **Task:** follow a real Lab commit between commit and push, with `git status -sb`. Investigate a hypothesis from the history: commit `7e0e03f` has a different author name from the others. Why can two commits in the same project have different authors?
+- **Done when:** the diagram shows the four states and the authorization rules, and the hypothesis was confirmed or ruled out.
 
-### MX-03: Revisar um diff real antes de aprovar
+### MX-03: Reviewing a real diff before approving it
 
-- **Motivação:** foi preciso revisar alterações antes de aprovar mudanças.
-- **Objetivo:** ler um `git diff` e avaliar o impacto e o risco de cada mudança.
-- **Pergunta antes:** "Que perguntas você faz a um diff antes de aprovar?"
-- **Tarefa:** ler `git show d5ff226 -- CLAUDE.md`. Que comportamento futuro do Claude Code essa linha muda? Que risco ela traz? Montar sua lista de perguntas de revisão.
-- **Concluído quando:** existe uma lista de perguntas de revisão sua, aplicada a esse diff.
+- **Motivation:** changes had to be reviewed before being approved.
+- **Goal:** read a `git diff` and assess the impact and risk of each change.
+- **Question first:** "What questions do you ask a diff before approving it?"
+- **Task:** read `git show d5ff226 -- CLAUDE.md`. What future Claude Code behavior does that line change? What risk does it bring? Build your own list of review questions.
+- **Done when:** there is a list of review questions of your own, applied to that diff.
 
-### MX-04: Anatomia de uma requisição autenticada
+### MX-04: Anatomy of an authenticated request
 
-- **Motivação:** o E01-A faz a primeira chamada a uma API de IA, e HTTP, autenticação e erros ainda não foram estudados.
-- **Objetivo:** reconhecer método, URL, headers, body, status e corpo de erro numa chamada à Gemini API (`generateContent`).
-- **Pergunta antes:** "Qual é a diferença entre um erro 401 e um 429, e qual deles adianta tentar de novo?" Conferir os códigos na documentação oficial.
-- **Tarefa:** analisar uma requisição e uma resposta escritas em papel e achar o erro plantado. Explicar por que a API key fica no `.env`, por que o `.env` está no `.gitignore` e o que fazer se uma chave vazar.
-- **Concluído quando:** o erro plantado foi encontrado e a explicação sobre a chave está escrita.
+- **Motivation:** E01-A makes the first call to an AI API, and HTTP, authentication and errors haven't been studied yet.
+- **Goal:** recognize method, URL, headers, body, status and error body in a Gemini API call (`generateContent`).
+- **Question first:** "What is the difference between a 401 error and a 429, and which one is worth retrying?" Check the codes in the official documentation.
+- **Task:** analyze a request and a response written on paper and find the planted error. Explain why the API key lives in `.env`, why `.env` is in `.gitignore` and what to do if a key leaks.
+- **Done when:** the planted error was found and the explanation about the key is written down.
 
-### MX-05: Ler o próprio código e os próprios erros
+### MX-05: Reading my own code and my own errors
 
-- **Motivação:** a transição de TypeScript para Python e a necessidade de depurar sozinha.
-- **Objetivo:** ler código Python e tracebacks com segurança.
-- **Pergunta antes:** "Qual é o equivalente Python de `undefined`, de `try/catch` e de um objeto literal?"
-- **Tarefa:** explicar o script do E01-A linha a linha. Quebrar o script de propósito (chave inválida, campo faltando) e ler o traceback de baixo para cima.
-- **Concluído quando:** cada erro provocado foi previsto antes de rodar e explicado depois.
+- **Motivation:** the move from TypeScript to Python and the need to debug on my own.
+- **Goal:** read Python code and tracebacks with confidence.
+- **Question first:** "What is the Python equivalent of `undefined`, of `try/catch` and of an object literal?"
+- **Task:** explain the E01-A script line by line. Break the script on purpose (invalid key, missing field) and read the traceback from the bottom up.
+- **Done when:** each error caused was predicted before running and explained afterwards.
 
-### MX-06: Mesma pergunta, cinco respostas
+### MX-06: Same question, five answers
 
-- **Motivação:** nenhum documento do Lab trata de não-determinismo, e isso afeta toda comparação entre prompts e modelos.
-- **Objetivo:** entender por que a mesma chamada pode dar respostas diferentes e o que registrar para um resultado ser reproduzível.
-- **Pergunta antes:** "Se a resposta muda a cada chamada, como comparar dois prompts de forma justa?"
-- **Tarefa:** enviar o mesmo prompt 5 vezes, comparar as respostas e montar uma lista do que precisa ser registrado (modelo, data, parâmetros, prompt).
-- **Concluído quando:** a lista de registro está pronta e foi aplicada ao documento do E01-B.
+- **Motivation:** no Lab document covers non-determinism, and it affects every comparison between prompts and models.
+- **Goal:** understand why the same call can give different answers and what to record for a result to be reproducible.
+- **Question first:** "If the answer changes on every call, how do you compare two prompts fairly?"
+- **Task:** send the same prompt 5 times, compare the answers and build a list of what must be recorded (model, date, parameters, prompt).
+- **Done when:** the recording list is ready and was applied to the E01-B document.
 
-### MX-07: De pergunta vaga a hipótese testável
+### MX-07: From a vague question to a testable hypothesis
 
-- **Motivação:** dificuldade em definir problema, hipótese, métrica e escopo de um experimento.
-- **Objetivo:** transformar uma pergunta vaga num experimento que pode dar errado.
-- **Pergunta antes:** "Que resultado provaria que sua hipótese está errada?"
-- **Tarefa:** reescrever "o VLM é bom em mapas?" no formato do `docs/experiments/TEMPLATE.md`, usando o E02 como material.
-- **Concluído quando:** as seções 1, 2 e 4 do E02 têm uma proposta sua, com critério de sucesso definido antes de rodar.
+- **Motivation:** difficulty defining the problem, hypothesis, metric and scope of an experiment.
+- **Goal:** turn a vague question into an experiment that can fail.
+- **Question first:** "Which result would prove your hypothesis wrong?"
+- **Task:** rewrite "is the VLM good at maps?" in the `docs/experiments/TEMPLATE.md` format, using E02 as material.
+- **Done when:** sections 1, 2 and 4 of E02 have a proposal of your own, with the success criterion defined before running.
 
-### DS-01: A mesma chamada via `curl` e via SDK
+### DS-01: The same call via `curl` and via the SDK
 
-- **Motivação:** entender o que acontece por baixo de um SDK e comparar uma chamada HTTP direta com o uso do SDK.
-- **Objetivo:** saber o que o SDK faz por você (autenticação, serialização, retries, tipos, erros).
-- **Pergunta antes:** "O que você espera que o SDK faça que o `curl` não faz?"
-- **Tarefa:** fazer a mesma chamada de texto com `curl` (sem dependência nova) e com o SDK do E01-A.
-- **Concluído quando:** a tabela "o que o SDK esconde" está preenchida e comparada com a sua previsão.
+- **Motivation:** understand what happens under an SDK and compare a direct HTTP call with using the SDK.
+- **Goal:** know what the SDK does for you (authentication, serialization, retries, types, errors).
+- **Question first:** "What do you expect the SDK to do that `curl` doesn't?"
+- **Task:** make the same text call with `curl` (no new dependency) and with the E01-A SDK.
+- **Done when:** the "what the SDK hides" table is filled in and compared with your prediction.
 
-### DS-02: Validador de resposta estruturada, com testes
+### DS-02: Structured response validator, with tests
 
-- **Motivação:** decisão em aberto no E01-A: "como validar o JSON (validação manual ou com uma biblioteca)".
-- **Objetivo:** validar dados vindos de fora do programa e tratar erros de forma explícita.
-- **Pergunta antes:** "Que formas erradas a resposta do modelo pode ter, mesmo quando você pede JSON?"
-- **Tarefa:** escrever uma função pura que valida o dict devolvido pelo modelo e testes para casos malformados. Decidir entre validação manual e uma biblioteca (dependência nova só com aprovação) e escrever o ADR dessa decisão.
-- **Concluído quando:** os testes passam e o ADR foi escrito por você.
+- **Motivation:** an open decision in E01-A: "how to validate the JSON (by hand or with a library)".
+- **Goal:** validate data coming from outside the program and handle errors explicitly.
+- **Question first:** "What wrong shapes can the model's answer take, even when you ask for JSON?"
+- **Task:** write a pure function that validates the dict returned by the model, and tests for malformed cases. Decide between hand-written validation and a library (a new dependency only with approval) and write the ADR for that decision.
+- **Done when:** the tests pass and you wrote the ADR.
 
-### DS-03: Testar sem gastar créditos
+### DS-03: Testing without spending credits
 
-- **Motivação:** decisão em aberto no E01-A e no `ARCHITECTURE.md`: como testar sem chamar a API real.
-- **Objetivo:** isolar dependências externas para testar a lógica de forma rápida, gratuita e repetível.
-- **Pergunta antes:** "Que parte do E01-A depende da API, e que parte é lógica sua que dá para testar sozinha?"
-- **Tarefa:** isolar a chamada ao modelo numa função, criar um *fake* (versão que devolve respostas fixas) para os testes e marcar à parte os testes que chamam a API real.
-- **Concluído quando:** `uv run pytest` roda sem rede e sem chave, e os testes reais rodam só quando pedidos.
+- **Motivation:** an open decision in E01-A and in `ARCHITECTURE.md`: how to test without calling the real API.
+- **Goal:** isolate external dependencies to test the logic in a fast, free and repeatable way.
+- **Question first:** "Which part of E01-A depends on the API, and which part is your own logic that can be tested alone?"
+- **Task:** isolate the model call in a function, create a *fake* (a version that returns fixed answers) for the tests and mark the tests that call the real API separately.
+- **Done when:** `uv run pytest` runs with no network and no key, and the real tests only run when asked for.
 
-### DS-04: Normalizar nomes de rua
+### DS-04: Normalizing street names
 
-- **Motivação:** decisão em aberto no E01-B: "como comparar nomes (exato ou normalizado)".
-- **Objetivo:** definir e testar regras de comparação de texto, sabendo o que cada regra aceita e o que ela esconde.
-- **Pergunta antes:** "Que diferenças entre dois nomes você considera erro, e quais considera equivalência?"
-- **Tarefa:** escrever `normalize(nome) -> str` cobrindo acentos, caixa, espaços e abreviações ("St." vs "Street"), com testes de casos-limite.
-- **Concluído quando:** cada regra tem um teste e uma justificativa.
+- **Motivation:** an open decision in E01-B: "how to compare names (exact or normalized)".
+- **Goal:** define and test text comparison rules, knowing what each rule accepts and what it hides.
+- **Question first:** "Which differences between two names do you consider an error, and which do you consider equivalent?"
+- **Task:** write `normalize(name) -> str` covering accents, case, spaces and abbreviations ("St." vs "Street"), with tests for edge cases.
+- **Done when:** each rule has a test and a reason.
 
-### DS-05: Métricas a partir de resultados fictícios
+### DS-05: Metrics from made-up results
 
-- **Motivação:** o E01-B exige definir métricas antes de rodar, e ler JSONL e calcular métricas ainda não foram praticados.
-- **Objetivo:** calcular acurácia, taxa de abstenção, latência (p50 e p95) e custo a partir de um arquivo de resultados.
-- **Pergunta antes:** "Se o modelo responde 'sem banner' quando não tem certeza, isso conta como acerto, erro ou outra coisa?"
-- **Tarefa:** ler um JSONL de resultados inventados e calcular as métricas.
-- **Concluído quando:** um caso calculado à mão bate com o resultado do código.
-- **Observação:** pode ser absorvido pelo E01-B se a execução mostrar que os dois se repetem. A decisão é tomada no começo do E01-B.
+- **Motivation:** E01-B requires defining metrics before running, and reading JSONL and computing metrics haven't been practiced yet.
+- **Goal:** compute accuracy, abstention rate, latency (p50 and p95) and cost from a results file.
+- **Question first:** "If the model answers 'no banner' when it isn't sure, does that count as right, wrong or something else?"
+- **Task:** read a JSONL of made-up results and compute the metrics.
+- **Done when:** a case computed by hand matches the code's result.
+- **Note:** may be absorbed by E01-B if running it shows the two overlap. The decision is made at the start of E01-B.
 
+### DS-06: When does AI get it wrong? Ambiguity and spatial grounding
 
-### DS-06: Quando a IA interpreta errado? Ambiguidade e grounding espacial
-
-- **Motivação:** uma instrução de localização no jogo mencionava a placa de identificação de Belleville. A expressão foi interpretada como se pudesse indicar uma placa direcional, alterando a leitura do trajeto. O episódio levanta a hipótese de que uma interpretação inicial equivocada de um objeto ou termo pode contaminar o raciocínio espacial posterior.
-- **Objetivo:** investigar como diferentes LLMs interpretam instruções com ambiguidade linguística e referências visuais, se distinguem evidência de suposição e se reconhecem quando precisam pedir esclarecimentos.
-- **Pergunta antes:** "O modelo está identificando o que a fonte realmente mostra e diz, ou está completando as lacunas com uma narrativa plausível?"
-- **Tarefa:** apresentar as mesmas imagens e instruções, sem revelar a interpretação da usuária, a Gemini, GPT e Claude em conversas separadas. Pedir que cada modelo explique o trajeto, identifique possíveis ambiguidades e diferencie observações de inferências. Comparar as respostas e, quando possível, verificar a referência espacial no jogo.
-- **Critérios de avaliação:** identificação da placa como sinal de identificação de Belleville (e não assumir que é direcional); reconhecimento de ambiguidades; suposições não sustentadas; pedido de esclarecimento; consistência entre evidências e conclusão. Separar o que é sustentado pelo texto, pelas imagens e pelo ambiente do jogo.
-- **Conceitos:** ambiguity resolution, premature disambiguation, ambiguity collapse, visual grounding, spatial reasoning e uncertainty calibration.
-- **Concluído quando:** existe uma comparação reproduzível dos três modelos, com prompts e condições registrados, evidências separadas de inferências e análise dos erros e incertezas. Nenhum modelo é tratado automaticamente como ground truth.
+- **Motivation:** a location instruction in the game mentioned the Belleville identification sign. The phrase was read as if it could mean a directional sign, which changed how the route was understood. The episode raises the hypothesis that a wrong first reading of an object or term can contaminate later spatial reasoning.
+- **Goal:** investigate how different LLMs interpret instructions with linguistic ambiguity and visual references, whether they tell evidence from assumption and whether they recognize when they need to ask for clarification.
+- **Question first:** "Is the model identifying what the source actually shows and says, or filling the gaps with a plausible story?"
+- **Task:** give the same images and instructions, without revealing the user's interpretation, to Gemini, GPT and Claude in separate conversations. Ask each model to explain the route, point out possible ambiguities and separate observations from inferences. Compare the answers and, when possible, check the spatial reference in the game.
+- **Evaluation criteria:** identifying the sign as the Belleville identification sign (and not assuming it is directional); recognizing ambiguities; unsupported assumptions; asking for clarification; consistency between evidence and conclusion. Separate what is supported by the text, by the images and by the game environment.
+- **Concepts:** ambiguity resolution, premature disambiguation, ambiguity collapse, visual grounding, spatial reasoning and uncertainty calibration.
+- **Done when:** there is a reproducible comparison of the three models, with prompts and conditions recorded, evidence separated from inferences and an analysis of errors and uncertainty. No model is automatically treated as ground truth.
