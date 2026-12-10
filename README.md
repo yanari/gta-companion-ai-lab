@@ -54,6 +54,7 @@ Micro-exercícios (10–30 min) e desafios práticos (30–90 min) nascidos de d
 - [docs/experiments/](docs/experiments/): um documento por experimento
 - [docs/units/](docs/units/): unidades de aprendizado, um documento por lição
 - [docs/exercises/](docs/exercises/README.md): micro-exercícios e desafios práticos
+- [docs/research/](docs/research/README.md): pesquisa exploratória sobre confiabilidade factual de LLMs
 
 ## Preparar o ambiente
 
