@@ -1,6 +1,6 @@
 # Roadmap: trilha de aprendizado
 
-> Atualizado em 2026-12-08. Status: **ideia** · **planejado** · **em andamento** · **concluído** · **abandonado**.
+> Atualizado em 2026-12-10. Status: **ideia** · **planejado** · **em andamento** · **concluído** · **abandonado**.
 
 ## Trilha
 
@@ -62,6 +62,7 @@ Micro-exercícios (`MX`, 10–30 min) e desafios práticos (`DS`, 30–90 min) d
 | Depois do E01-A | MX-05 |
 | Antes do E01-B | MX-06, DS-04, DS-05 (este pode ser absorvido pelo E01-B) |
 | Depois da U01-L2, antes do E02 | MX-07 |
+| Depois da U01-L1 (trilha de avaliação) | DS-06 |
 | Trilha independente | MX-02, MX-03 |
 
 ## Experimentos
